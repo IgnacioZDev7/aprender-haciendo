@@ -34,8 +34,15 @@
     Generado con Quarto y Typst.
   ],
   lang: "es",
+$if(imprenta)$
+  // Versión para imprenta: A5 más 3 mm de sangrado por lado (154 × 216 mm).
+  width: 154mm,
+  height: 216mm,
+  margin: (inside: 21mm, outside: 17mm, top: 21mm, bottom: 21mm),
+$else$
   paper-size: "a5",
   margin: (inside: 18mm, outside: 14mm, top: 18mm, bottom: 18mm),
+$endif$
   main-color: color-texto,
   heading-style: 2,
   font-size: 9.5pt,

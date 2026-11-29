@@ -2,7 +2,7 @@
 
 Este libro nació en un aula. Durante varios años fui ayudante de cátedra de las materias iniciales de programación y cada semestre vi la misma escena: estudiantes que entendían la clase, pero que se quedaban en blanco frente a una pantalla vacía; estudiantes que escribían un programa entero y no sabían qué hacer cuando aparecía el primer mensaje de error en rojo.
 
-No es un problema solo de nuestra carrera. Los estudios internacionales sobre cursos introductorios de programación reportan que aproximadamente uno de cada cuatro o cinco estudiantes no aprueba su primer curso. Bennedsen y Caspersen (2007) estimaron una tasa media de reprobación del 33 % y, doce años después, la volvieron a medir en un 28 % (Bennedsen y Caspersen, 2019). Watson y Li (2014) llegaron a una conclusión parecida al revisar datos de cursos de distintos países.
+No es un problema solo de nuestra carrera. Los estudios internacionales sobre cursos introductorios de programación reportan que aproximadamente tres de cada diez estudiantes no aprueban su primer curso. Bennedsen y Caspersen (2007) estimaron una tasa media de reprobación del 33 % y, doce años después, la volvieron a medir en un 28 % (Bennedsen y Caspersen, 2019). Watson y Li (2014) llegaron a una conclusión parecida al revisar datos de cursos de distintos países.
 
 ![Tasa media de reprobación en cursos introductorios de programación según dos encuestas internacionales. Elaboración propia con datos de Bennedsen y Caspersen (2007, 2019).](img/fig_reprobacion.png){width=85%}
 

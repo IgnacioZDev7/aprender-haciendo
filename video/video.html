@@ -1,0 +1,353 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0D1117; font-family:"JetBrains Mono", monospace; color:#F2F4F3; }
+#fondo { position:absolute; inset:-40px; font-size:22px; line-height:1.5; white-space:pre; color:rgba(61,220,132,.16); }
+.esc { position:absolute; inset:0; padding:140px 90px; display:flex; flex-direction:column; justify-content:center; opacity:0; }
+.ceja { font-size:30px; font-weight:700; letter-spacing:6px; color:#3DDC84; margin-bottom:36px; }
+.ceja.ambar { color:#FFB547; }
+.grande { font-size:96px; font-weight:800; line-height:1.04; letter-spacing:-2px; }
+.medio { font-size:64px; font-weight:800; line-height:1.1; letter-spacing:-1px; }
+.texto { font-family:Inter, "DejaVu Sans", sans-serif; font-size:44px; line-height:1.4; color:#C9D1CC; margin-top:36px; }
+.v { color:#3DDC84; } .a { color:#FFB547; }
+.cifra { font-size:220px; font-weight:800; color:#3DDC84; line-height:1; }
+.fuente { font-family:Inter, "DejaVu Sans", sans-serif; font-size:26px; color:#8B958F; margin-top:40px; }
+.tapas { display:flex; gap:40px; justify-content:center; margin-top:70px; }
+.tapas img { width:440px; height:622px; object-fit:cover; border-radius:10px; box-shadow:0 30px 80px rgba(0,0,0,.7); }
+.tapa1 { width:520px; height:735px; object-fit:cover; border-radius:12px; box-shadow:0 30px 80px rgba(0,0,0,.7); margin-top:60px; align-self:center; }
+.lista { margin-top:44px; display:flex; flex-direction:column; gap:22px; }
+.lista p { font-family:Inter, "DejaVu Sans", sans-serif; font-size:42px; color:#E3E8E5; }
+.lista b { font-family:"JetBrains Mono", monospace; }
+.camino { display:flex; flex-direction:column; gap:28px; margin-top:56px; }
+.caja { border-radius:18px; padding:40px; background:#161B22; border-left:10px solid #3DDC84; }
+.caja.am { border-left-color:#FFB547; }
+.caja .e { font-size:28px; font-weight:700; letter-spacing:3px; }
+.caja .t { font-size:46px; font-weight:800; margin-top:10px; }
+.flecha { font-size:80px; text-align:center; color:#8B958F; line-height:1; }
+.qr { width:460px; height:460px; border-radius:20px; align-self:center; margin-top:60px; }
+.url { font-size:36px; text-align:center; margin-top:30px; color:#C9D1CC; }
+.autor { font-size:58px; font-weight:800; margin-top:50px; }
+</style></head><body>
+<div id="fondo">&quot;&quot;&quot;MiTienda v1.0: programa de ventas para la tienda de Doña Rosa.
+Proyecto final del Libro 1 de la serie «Aprender Haciendo».
+Ejecutar con:  python mitienda.py
+&quot;&quot;&quot;
+import csv
+from datetime import datetime
+ARCHIVO_VENTAS = &quot;ventas.csv&quot;
+CATALOGO = {&quot;pan&quot;: 0.5, &quot;leche&quot;: 6.0, &quot;queso&quot;: 45.0, &quot;arroz&quot;: 9.5}
+# ---------- Cálculos (sin input ni print: se pueden probar) ----------
+def calcular_descuento(subtotal):
+    &quot;&quot;&quot;Porcentaje de descuento según el subtotal de la compra.&quot;&quot;&quot;
+    if subtotal &gt; 200:
+        return 10
+    elif subtotal &gt; 100:
+        return 5
+    return 0
+def aplicar_descuento(subtotal, porcentaje):
+    &quot;&quot;&quot;Subtotal con el descuento aplicado, redondeado a 2 decimales.&quot;&quot;&quot;
+    return round(subtotal * (1 - porcentaje / 100), 2)
+def ventas_por_producto(filas):
+    &quot;&quot;&quot;Recibe filas [fecha, producto, cantidad, importe] y devuelve
+    un diccionario {producto: unidades vendidas}.&quot;&quot;&quot;
+    unidades = {}
+    for fila in filas:
+        producto, cantidad = fila[1], int(fila[2])
+        unidades[producto] = unidades.get(producto, 0) + cantidad
+    return unidades
+def producto_mas_vendido(unidades):
+    &quot;&quot;&quot;Producto con más unidades vendidas, o None si no hay ventas.&quot;&quot;&quot;
+    if not unidades:
+        return None
+    return max(unidades, key=unidades.get)
+# ---------- Archivo de ventas ----------
+def guardar_venta(producto, cantidad, importe):
+    &quot;&quot;&quot;Agrega una línea al archivo de ventas (no borra las anteriores).&quot;&quot;&quot;
+    fecha = datetime.now().strftime(&quot;%Y-%m-%d %H:%M&quot;)
+    with open(ARCHIVO_VENTAS, &quot;a&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+        csv.writer(f).writerow([fecha, producto, cantidad, importe])
+def leer_ventas():
+    &quot;&quot;&quot;Devuelve la lista de filas guardadas; vacía si aún no hay archivo.&quot;&quot;&quot;
+    try:
+        with open(ARCHIVO_VENTAS, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+            return list(csv.reader(f))
+    except FileNotFoundError:
+        return []
+def total_vendido(filas):
+    &quot;&quot;&quot;Suma de la columna de importes.&quot;&quot;&quot;
+    return round(sum(float(fila[3]) for fila in filas), 2)
+# ---------- Conversación con el usuario ----------
+def pedir_entero(mensaje, minimo=1):
+    &quot;&quot;&quot;Pide un entero mayor o igual que minimo; insiste hasta obtenerlo.&quot;&quot;&quot;
+    while True:
+        try:
+            numero = int(input(mensaje))
+        except ValueError:
+            print(&quot;Escribe un número entero, por ejemplo 3&quot;)
+            continue
+        if numero &gt;= minimo:
+            return numero
+        print(f&quot;Debe ser mayor o igual que {minimo}&quot;)
+def mostrar_catalogo():
+    print(&quot;--- Catálogo ---&quot;)
+    for producto, precio in CATALOGO.items():
+        print(f&quot;{producto:&lt;8}{precio:&gt;7.2f}&quot;)
+def registrar_venta():
+    &quot;&quot;&quot;Pide los productos de una venta, la guarda y devuelve el total.&quot;&quot;&quot;
+    lineas = []
+    nombre = input(&quot;Producto (vacío para cerrar): &quot;).strip().lower()
+    while nombre != &quot;&quot;:
+        if nombre in CATALOGO:
+            cantidad = pedir_entero(&quot;Cantidad: &quot;)
+            lineas.append((nombre, cantidad, CATALOGO[nombre] * cantidad))
+        else:
+            print(f&quot;&#x27;{nombre}&#x27; no está en el catálogo&quot;)
+        nombre = input(&quot;Producto (vacío para cerrar): &quot;).strip().lower()
+    if not lineas:
+        print(&quot;Venta cancelada: no se agregó ningún producto&quot;)
+        return 0
+    subtotal = sum(importe for _, _, importe in lineas)
+    porcentaje = calcular_descuento(subtotal)
+    total = aplicar_descuento(subtotal, porcentaje)
+    for producto, cantidad, importe in lineas:
+        # El descuento se reparte en proporción al importe de cada línea
+        guardar_venta(producto, cantidad, aplicar_descuento(importe, porcentaje))
+    print(f&quot;Subtotal: {subtotal:.2f}  Descuento: {porcentaje} %&quot;)
+    print(f&quot;Total a pagar: {total:.2f}&quot;)
+    return total
+def mostrar_reporte():
+    filas = leer_ventas()
+    unidades = ventas_por_producto(filas)
+    print(&quot;--- Reporte ---&quot;)
+    print(f&quot;Líneas de venta registradas: {len(filas)}&quot;)
+    print(f&quot;Total vendido: {total_vendido(filas):.2f}&quot;)
+    for producto, cantidad in sorted(unidades.items()):
+        print(f&quot;  {producto:&lt;8}{cantidad:&gt;5} u.&quot;)
+    mas = producto_mas_vendido(unidades)
+    if mas is not None:
+        print(f&quot;Producto más vendido: {mas}&quot;)
+def main():
+    while True:
+        print(&quot;=== MiTienda v1.0 ===&quot;)
+        print(&quot;1. Registrar venta&quot;)
+        print(&quot;2. Ver catálogo&quot;)
+        print(&quot;3. Reporte de ventas&quot;)
+        print(&quot;4. Salir&quot;)
+        opcion = input(&quot;Elige una opción: &quot;).strip()
+        if opcion == &quot;1&quot;:
+            registrar_venta()
+        elif opcion == &quot;2&quot;:
+            mostrar_catalogo()
+        elif opcion == &quot;3&quot;:
+            mostrar_reporte()
+        elif opcion == &quot;4&quot;:
+            print(&quot;Hasta pronto&quot;)
+            break
+        else:
+            print(&quot;Opción no válida&quot;)
+if __name__ == &quot;__main__&quot;:
+    main()
+&quot;&quot;&quot;MiTienda v1.0: programa de ventas para la tienda de Doña Rosa.
+Proyecto final del Libro 1 de la serie «Aprender Haciendo».
+Ejecutar con:  python mitienda.py
+&quot;&quot;&quot;
+import csv
+from datetime import datetime
+ARCHIVO_VENTAS = &quot;ventas.csv&quot;
+CATALOGO = {&quot;pan&quot;: 0.5, &quot;leche&quot;: 6.0, &quot;queso&quot;: 45.0, &quot;arroz&quot;: 9.5}
+# ---------- Cálculos (sin input ni print: se pueden probar) ----------
+def calcular_descuento(subtotal):
+    &quot;&quot;&quot;Porcentaje de descuento según el subtotal de la compra.&quot;&quot;&quot;
+    if subtotal &gt; 200:
+        return 10
+    elif subtotal &gt; 100:
+        return 5
+    return 0
+def aplicar_descuento(subtotal, porcentaje):
+    &quot;&quot;&quot;Subtotal con el descuento aplicado, redondeado a 2 decimales.&quot;&quot;&quot;
+    return round(subtotal * (1 - porcentaje / 100), 2)
+def ventas_por_producto(filas):
+    &quot;&quot;&quot;Recibe filas [fecha, producto, cantidad, importe] y devuelve
+    un diccionario {producto: unidades vendidas}.&quot;&quot;&quot;
+    unidades = {}
+    for fila in filas:
+        producto, cantidad = fila[1], int(fila[2])
+        unidades[producto] = unidades.get(producto, 0) + cantidad
+    return unidades
+def producto_mas_vendido(unidades):
+    &quot;&quot;&quot;Producto con más unidades vendidas, o None si no hay ventas.&quot;&quot;&quot;
+    if not unidades:
+        return None
+    return max(unidades, key=unidades.get)
+# ---------- Archivo de ventas ----------
+def guardar_venta(producto, cantidad, importe):
+    &quot;&quot;&quot;Agrega una línea al archivo de ventas (no borra las anteriores).&quot;&quot;&quot;
+    fecha = datetime.now().strftime(&quot;%Y-%m-%d %H:%M&quot;)
+    with open(ARCHIVO_VENTAS, &quot;a&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+        csv.writer(f).writerow([fecha, producto, cantidad, importe])
+def leer_ventas():
+    &quot;&quot;&quot;Devuelve la lista de filas guardadas; vacía si aún no hay archivo.&quot;&quot;&quot;
+    try:
+        with open(ARCHIVO_VENTAS, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+            return list(csv.reader(f))
+    except FileNotFoundError:
+        return []
+def total_vendido(filas):
+    &quot;&quot;&quot;Suma de la columna de importes.&quot;&quot;&quot;
+    return round(sum(float(fila[3]) for fila in filas), 2)
+# ---------- Conversación con el usuario ----------
+def pedir_entero(mensaje, minimo=1):
+    &quot;&quot;&quot;Pide un entero mayor o igual que minimo; insiste hasta obtenerlo.&quot;&quot;&quot;
+    while True:
+        try:
+            numero = int(input(mensaje))
+        except ValueError:
+            print(&quot;Escribe un número entero, por ejemplo 3&quot;)
+            continue
+        if numero &gt;= minimo:
+            return numero
+        print(f&quot;Debe ser mayor o igual que {minimo}&quot;)
+def mostrar_catalogo():
+    print(&quot;--- Catálogo ---&quot;)
+    for producto, precio in CATALOGO.items():
+        print(f&quot;{producto:&lt;8}{precio:&gt;7.2f}&quot;)
+def registrar_venta():
+    &quot;&quot;&quot;Pide los productos de una venta, la guarda y devuelve el total.&quot;&quot;&quot;
+    lineas = []
+    nombre = input(&quot;Producto (vacío para cerrar): &quot;).strip().lower()
+    while nombre != &quot;&quot;:
+        if nombre in CATALOGO:
+            cantidad = pedir_entero(&quot;Cantidad: &quot;)
+            lineas.append((nombre, cantidad, CATALOGO[nombre] * cantidad))
+        else:
+            print(f&quot;&#x27;{nombre}&#x27; no está en el catálogo&quot;)
+        nombre = input(&quot;Producto (vacío para cerrar): &quot;).strip().lower()
+    if not lineas:
+        print(&quot;Venta cancelada: no se agregó ningún producto&quot;)
+        return 0
+    subtotal = sum(importe for _, _, importe in lineas)
+    porcentaje = calcular_descuento(subtotal)
+    total = aplicar_descuento(subtotal, porcentaje)
+    for producto, cantidad, importe in lineas:
+        # El descuento se reparte en proporción al importe de cada línea
+        guardar_venta(producto, cantidad, aplicar_descuento(importe, porcentaje))
+    print(f&quot;Subtotal: {subtotal:.2f}  Descuento: {porcentaje} %&quot;)
+    print(f&quot;Total a pagar: {total:.2f}&quot;)
+    return total
+def mostrar_reporte():
+    filas = leer_ventas()
+    unidades = ventas_por_producto(filas)
+    print(&quot;--- Reporte ---&quot;)
+    print(f&quot;Líneas de venta registradas: {len(filas)}&quot;)
+    print(f&quot;Total vendido: {total_vendido(filas):.2f}&quot;)
+    for producto, cantidad in sorted(unidades.items()):
+        print(f&quot;  {producto:&lt;8}{cantidad:&gt;5} u.&quot;)
+    mas = producto_mas_vendido(unidades)
+    if mas is not None:
+        print(f&quot;Producto más vendido: {mas}&quot;)
+def main():
+    while True:
+        print(&quot;=== MiTienda v1.0 ===&quot;)
+        print(&quot;1. Registrar venta&quot;)
+        print(&quot;2. Ver catálogo&quot;)
+        print(&quot;3. Reporte de ventas&quot;)
+        print(&quot;4. Salir&quot;)
+        opcion = input(&quot;Elige una opción: &quot;).strip()
+        if opcion == &quot;1&quot;:
+            registrar_venta()
+        elif opcion == &quot;2&quot;:
+            mostrar_catalogo()
+        elif opcion == &quot;3&quot;:
+            mostrar_reporte()
+        elif opcion == &quot;4&quot;:
+            print(&quot;Hasta pronto&quot;)
+            break
+        else:
+            print(&quot;Opción no válida&quot;)
+if __name__ == &quot;__main__&quot;:
+    main()</div>
+
+<div class="esc" id="e1">
+  <p class="ceja">¿TE PASÓ?</p>
+  <p class="grande">Entiendes la clase…<br><span class="v">y te quedas en blanco</span> frente a la pantalla.</p>
+</div>
+
+<div class="esc" id="e2">
+  <p class="cifra">3 de 10</p>
+  <p class="medio">estudiantes no aprueban su primer curso de programación.</p>
+  <p class="fuente">Bennedsen y Caspersen (2007, 2019)</p>
+</div>
+
+<div class="esc" id="e3">
+  <p class="ceja">SERIE APRENDER HACIENDO</p>
+  <p class="grande">Programar se aprende <span class="v">programando_</span></p>
+  <div class="tapas"><img src="portada-libro1.png" alt=""><img src="portada-libro2.png" alt=""></div>
+</div>
+
+<div class="esc" id="e4">
+  <p class="ceja">EL AUTOR</p>
+  <p class="medio">Dos libros escritos desde el aula por un exayudante de cátedra de programación.</p>
+  <p class="autor">Ignacio Zarate</p>
+</div>
+
+<div class="esc" id="e5">
+  <p class="ceja">VOLUMEN 1 · PRIMEROS SEMESTRES</p>
+  <p class="grande">Programar <span class="v">desde cero</span></p>
+  <div class="lista">
+    <p><b class="v">✓</b> Python paso a paso, en 10 capítulos</p>
+    <p><b class="v">✓</b> Los 20 errores más comunes del aula</p>
+    <p><b class="v">✓</b> Retos básicos, intermedios y desafíos</p>
+  </div>
+  <img class="tapa1" src="portada-libro1.png" alt="">
+</div>
+
+<div class="esc" id="e6">
+  <p class="ceja ambar">VOLUMEN 2 · NIVEL INTERMEDIO</p>
+  <p class="grande">Del programa <span class="a">al producto</span></p>
+  <div class="lista">
+    <p><b class="a">✓</b> Git, ramas y pull requests</p>
+    <p><b class="a">✓</b> Scrum, Kanban e historias de usuario</p>
+    <p><b class="a">✓</b> Pruebas, SQLite e integración continua</p>
+  </div>
+  <img class="tapa1" src="portada-libro2.png" alt="">
+</div>
+
+<div class="esc" id="e7">
+  <p class="ceja">LO QUE LO HACE DISTINTO</p>
+  <p class="medio">Un mismo proyecto de principio a fin</p>
+  <div class="camino">
+    <div class="caja"><p class="e v">LIBRO 1</p><p class="t">MiTienda v1: un programa que funciona</p></div>
+    <p class="flecha">↓</p>
+    <div class="caja am"><p class="e a">LIBRO 2</p><p class="t">MiTienda v2: un producto hecho en equipo</p></div>
+  </div>
+  <p class="texto">Y en cada capítulo, <span class="v">IA con criterio</span>: usarla para aprender, no para copiar.</p>
+</div>
+
+<div class="esc" id="e8">
+  <p class="ceja">EMPIEZA HOY</p>
+  <p class="grande">Del primer <span class="v">print</span> al primer <span class="a">producto_</span></p>
+  <img class="qr" src="qr.png" alt="">
+  <p class="url">ignaciozdev7.github.io/aprender-haciendo</p>
+</div>
+
+<script>
+// Línea de tiempo (segundos): [inicio, fin] de cada escena.
+const T = { e1:[0,5], e2:[5,10.5], e3:[10.5,17], e4:[17,23], e5:[23,31], e6:[31,39], e7:[39,47], e8:[47,56] };
+const DUR = 56, F = 0.6;
+function render(t) {
+  for (const [id,[a,b]] of Object.entries(T)) {
+    const el = document.getElementById(id);
+    let o = 0;
+    if (t >= a && t <= b) o = Math.min(1, (t-a)/F, (b-t)/F);
+    if (id === 'e8' && t >= b - F) o = 1;
+    o = Math.max(0, o);
+    const y = (1 - Math.min(1, Math.max(0,(t-a)/F))) * 40;
+    el.style.opacity = o; el.style.transform = `translateY(${y}px)`;
+  }
+  document.getElementById('fondo').style.transform = `translateY(${-t*14}px)`;
+}
+window.render = render; window.DUR = DUR;
+render(0);
+</script>
+</body></html>

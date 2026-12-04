@@ -26,11 +26,11 @@
     #v(0.7em)
     *Diseño de portada e interior:* elaboración propia, con HTML, CSS y Typst. Las figuras y diagramas también son de elaboración propia. No se usaron imágenes de terceros. \
     *Tipografías:* Libertinus Serif y JetBrains Mono (SIL Open Font License) y DejaVu Sans Mono (licencia libre de DejaVu). \
-    *Uso de inteligencia artificial:* declarado en «Antes de empezar».
+    *Uso de inteligencia artificial:* se utilizaron asistentes de IA como apoyo en la redacción, el código y el diseño, bajo la dirección y revisión del autor.
     #v(0.7em)
     © 2026 $for(by-author)$$it.name.literal$$sep$, $endfor$. El texto se distribuye con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0). El código de MiTienda se distribuye con licencia MIT.
     #v(0.7em)
-    Versión web, código y soluciones: #link("https://ignaciozdev7.github.io/aprender-haciendo/")[ignaciozdev7.github.io/aprender-haciendo] \
+    Versión web y código: #link("https://ignaciozdev7.github.io/aprender-haciendo/")[ignaciozdev7.github.io/aprender-haciendo] \
     Generado con Quarto y Typst.
   ],
   lang: "es",

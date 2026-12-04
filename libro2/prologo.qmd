@@ -14,8 +14,4 @@ La investigación confirma que no es un problema aislado. Radermacher y Walia (2
 - **Retos por niveles** y **plantillas** listas para usar en los proyectos de tus otras materias.
 - **IA con criterio**, ahora aplicada al desarrollo: cómo usar asistentes de IA para escribir, revisar y probar código sin perder el control de lo que entregas.
 
-::: {.callout-caution .nota title="Sobre el uso de inteligencia artificial en este libro"}
-Este libro se escribió con apoyo de asistentes de IA para preparar borradores, revisar la redacción y detectar errores. Todo el contenido fue revisado, probado y adaptado por el autor; los comandos y programas se ejecutaron antes de incluirse.
-:::
-
 Ignacio Zarate

@@ -17,8 +17,4 @@ La investigación también explica parte del porqué. Robins et al. (2003) obser
 - La sección **IA con criterio**, para aprender con asistentes de IA sin que piensen por ti. La IA generativa ya cambió la forma en que se enseña y se aprende a programar, y la comunidad de educación en computación está discutiendo cómo adaptarse (Denny et al., 2024; Prather et al., 2023).
 - **MiTienda**, un programa que crece contigo de capítulo en capítulo.
 
-::: {.callout-caution .nota title="Sobre el uso de inteligencia artificial en este libro"}
-Este libro se escribió con apoyo de asistentes de IA para preparar borradores, revisar la redacción y detectar errores en el código. Todo el contenido fue revisado, probado y adaptado por el autor, y cada ejemplo de código se ejecutó antes de incluirse. Declaro este uso por la misma razón por la que te pido que declares el tuyo: la honestidad sobre cómo se produce un trabajo es parte del trabajo.
-:::
-
 Ignacio Zarate

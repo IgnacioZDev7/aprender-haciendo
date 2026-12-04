@@ -51,4 +51,4 @@ pytest                                          # 19 pruebas
 
 ## Uso de inteligencia artificial
 
-Los borradores de los capítulos se prepararon con apoyo de asistentes de IA. Todo el contenido fue revisado y adaptado por el autor, todo el código se ejecutó y probó antes de incluirse, y cada referencia bibliográfica se verificó en su fuente. Los detalles están en el prólogo de cada libro.
+Los borradores de los capítulos se prepararon con apoyo de asistentes de IA. Todo el contenido fue revisado y adaptado por el autor, todo el código se ejecutó y probó antes de incluirse, y cada referencia bibliográfica se verificó en su fuente.

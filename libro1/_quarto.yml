@@ -54,9 +54,9 @@ contraportada:
   puntos:
     - "Diez capítulos que empiezan con un problema y terminan con retos en tres niveles."
     - "Los 20 errores más comunes del aula, con su causa y su solución."
-    - "Un proyecto que crece capítulo a capítulo: Kiosko, el sistema de ventas de la tienda de Don Julio."
+    - "Un proyecto que crece capítulo a capítulo: Caserito, el sistema de ventas de la tienda de Don Julio."
     - "Una sección «IA con criterio» en cada capítulo."
-codigo-fondo: "../kiosko/v1/kiosko.py"
+codigo-fondo: "../caserito/v1/caserito.py"
 
 format:
   html:

@@ -3,7 +3,7 @@
 ::: {.callout-note .objetivos title="Al terminar este capítulo podrás"}
 - Reconocer las secciones que se repiten en cada capítulo y para qué sirve cada una.
 - Usar la hoja de progreso para registrar tus insignias.
-- Entender qué es Kiosko y cómo vas a construirla.
+- Entender qué es Caserito y cómo vas a construirla.
 :::
 
 ## Un libro para hacer, no solo para leer
@@ -27,7 +27,7 @@ Las secciones especiales aparecen siempre en un recuadro con el mismo color, par
 | Consejo de ayudante | Atajos, hábitos y trucos que no suelen aparecer en los libros. |
 | Reto | Ejercicios en tres niveles. Cada nivel superado te da una insignia. |
 | IA con criterio | Cómo usar un asistente de IA para entender, no para copiar. |
-| Avance de Kiosko | El paso del proyecto que corresponde a ese capítulo. |
+| Avance de Caserito | El paso del proyecto que corresponde a ese capítulo. |
 
 : Recuadros del libro y cuándo usarlos {tbl-colwidths="[28,72]"}
 
@@ -55,7 +55,7 @@ Cuando resuelves un reto, marcas su insignia en la hoja de progreso. Usar elemen
 | 7. Listas y diccionarios | ☐ | ☐ | ☐ |
 | 8. Archivos | ☐ | ☐ | ☐ |
 | 9. Excepciones y depuración | ☐ | ☐ | ☐ |
-| 10. Proyecto Kiosko v1 | ☐ | ☐ | ☐ |
+| 10. Proyecto Caserito v1 | ☐ | ☐ | ☐ |
 
 : Hoja de progreso (marca cada reto que resuelvas) {tbl-colwidths="[34,22,22,22]"}
 
@@ -78,15 +78,15 @@ print("¡Todas las pruebas pasaron!")
 
 ## Códigos QR
 
-Al final de cada capítulo hay un código QR que lleva a la versión web del capítulo, donde puedes copiar el código con un clic, o al código de Kiosko en el repositorio del libro. Debajo de cada QR está también la dirección, por si no puedes escanearlo.
+Al final de cada capítulo hay un código QR que lleva a la versión web del capítulo, donde puedes copiar el código con un clic, o al código de Caserito en el repositorio del libro. Debajo de cada QR está también la dirección, por si no puedes escanearlo.
 
 ::: {.callout-note title="Código QR"}
 ![](img/qr-cap00.png){width=15%} Versión web del libro: <https://ignaciozdev7.github.io/aprender-haciendo/libro1/>
 :::
 
-## El proyecto Kiosko
+## El proyecto Caserito
 
-Don Julio tiene una tienda de barrio. Anota sus ventas en un cuaderno, calcula los totales con una calculadora y, a fin de mes, no sabe con certeza cuánto vendió ni qué productos se le agotan primero. A lo largo del libro vas a construir **Kiosko**, un programa de consola que lo ayuda a registrar productos, hacer ventas y ver reportes.
+Don Julio tiene una tienda de barrio. Anota sus ventas en un cuaderno, calcula los totales con una calculadora y, a fin de mes, no sabe con certeza cuánto vendió ni qué productos se le agotan primero. A lo largo del libro vas a construir **Caserito**, un programa de consola que lo ayuda a registrar productos, hacer ventas y ver reportes.
 
 No lo haces de golpe. En cada capítulo agregas una pieza con lo que acabas de aprender:
 
@@ -103,7 +103,7 @@ No lo haces de golpe. En cada capítulo agregas una pieza con lo que acabas de a
 | 9 | v0.9 | Resistir datos mal escritos y archivos que faltan. |
 | 10 | v1.0 | Programa completo con reportes. |
 
-: Cómo crece Kiosko a lo largo del libro {tbl-colwidths="[16,30,54]"}
+: Cómo crece Caserito a lo largo del libro {tbl-colwidths="[16,30,54]"}
 
 
 En el Libro 2 de esta serie, *Del programa al producto*, este mismo programa se convierte en un producto real: con control de versiones, pruebas, base de datos y publicación.

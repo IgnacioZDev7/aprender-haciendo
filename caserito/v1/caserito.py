@@ -1,7 +1,7 @@
-"""Kiosko v1.0: programa de ventas para la tienda de Don Julio.
+"""Caserito v1.0: programa de ventas para la tienda de Don Julio.
 
 Proyecto final del Libro 1 de la serie «Aprender Haciendo».
-Ejecutar con:  python kiosko.py
+Ejecutar con:  python caserito.py
 """
 import csv
 from datetime import datetime
@@ -129,7 +129,7 @@ def mostrar_reporte():
 
 def main():
     while True:
-        print("=== Kiosko v1.0 ===")
+        print("=== Caserito v1.0 ===")
         print("1. Registrar venta")
         print("2. Ver catálogo")
         print("3. Reporte de ventas")

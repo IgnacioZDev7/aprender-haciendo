@@ -1,10 +1,10 @@
-"""Acceso a datos de Kiosko con SQLite (capítulo 8 del Libro 2)."""
+"""Acceso a datos de Caserito con SQLite (capítulo 8 del Libro 2)."""
 
 import csv
 import sqlite3
 from datetime import datetime
 
-from kiosko import reglas
+from caserito import reglas
 
 ESQUEMA = """
 CREATE TABLE IF NOT EXISTS productos (
@@ -32,7 +32,7 @@ class ErrorDeVenta(Exception):
     """Una venta no se puede registrar (producto inexistente, sin stock, etc.)."""
 
 
-def conectar(ruta: str = "kiosko.db") -> sqlite3.Connection:
+def conectar(ruta: str = "caserito.db") -> sqlite3.Connection:
     """Abre la base de datos y crea las tablas si no existen."""
     conexion = sqlite3.connect(ruta)
     conexion.row_factory = sqlite3.Row

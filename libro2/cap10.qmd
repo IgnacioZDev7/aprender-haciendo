@@ -1,4 +1,4 @@
-# Proyecto final: Kiosko v2 {#sec-cap10}
+# Proyecto final: Caserito v2 {#sec-cap10}
 
 ::: {.callout-note .objetivos title="Al terminar este capítulo podrás"}
 - Comprobar que un producto cumple sus historias de usuario con los criterios de aceptación.
@@ -12,9 +12,9 @@ Es la última semana. Las pruebas están en verde, el código está limpio y la 
 
 ## De la versión 1 a la versión 2
 
-Antes de mirar el código, mira lo que cambió para Don Julio y para el equipo. Esta tabla responde la pregunta del capítulo 0: qué le faltaba a Kiosko v1 para ser un producto.
+Antes de mirar el código, mira lo que cambió para Don Julio y para el equipo. Esta tabla responde la pregunta del capítulo 0: qué le faltaba a Caserito v1 para ser un producto.
 
-| Aspecto | Kiosko v1 (Libro 1) | Kiosko v2 (Libro 2) | Cap. |
+| Aspecto | Caserito v1 (Libro 1) | Caserito v2 (Libro 2) | Cap. |
 |---|---|---|---|
 | Historial | Una carpeta con archivos | Repositorio Git con ramas y pull requests | 2 |
 | Requisitos | En la cabeza del autor | Seis historias con criterios de aceptación | 3 |
@@ -25,7 +25,7 @@ Antes de mirar el código, mira lo que cambió para Don Julio y para el equipo. 
 | Datos | Un CSV de líneas sueltas | SQLite con ventas, líneas, restricciones y transacciones | 8 |
 | Entrega | Copiar la carpeta | CI, `main` protegida, versión 2.0.0, `pip install .` | 9 |
 
-: Qué cambió de Kiosko v1 a v2 {tbl-colwidths="[16,30,42,12]"}
+: Qué cambió de Caserito v1 a v2 {tbl-colwidths="[16,30,42,12]"}
 
 Observa la última columna: cada fila es un capítulo. El producto no se construyó al final, sino de a poco, en cada sprint.
 
@@ -42,16 +42,16 @@ El equipo dedicó el último sprint a cerrar las historias que faltaban. Este es
 | HU-05 Anular una venta | Terminada | `almacen.anular_venta()` |
 | HU-06 Exportar ventas del mes | Terminada | `almacen.exportar_mes()` |
 
-: Estado de las historias al cierre de Kiosko v2 {tbl-colwidths="[32,22,46]"}
+: Estado de las historias al cierre de Caserito v2 {tbl-colwidths="[32,22,46]"}
 
 La HU-03 está a medias, y la tabla lo dice. Las funciones existen y tienen pruebas, pero Don Julio todavía no puede cambiar un precio desde el menú. Según la Definición de Terminado, **no está terminada**. Lo honesto es presentarla así en la revisión, no esconderla: es exactamente el reto 10.1 de este capítulo.
 
 ## Comprobar los criterios de aceptación
 
-Las pruebas automáticas comprueban funciones. La revisión final comprueba algo distinto: que el producto hace lo que Don Julio pidió, **usándolo como lo usaría él**. Para eso se recorren los criterios de aceptación de cada historia, uno por uno, con el programa instalado. Esta es una sesión real con Kiosko v2, que recorre los criterios principales de las historias HU-01, HU-02, HU-04 y HU-05:
+Las pruebas automáticas comprueban funciones. La revisión final comprueba algo distinto: que el producto hace lo que Don Julio pidió, **usándolo como lo usaría él**. Para eso se recorren los criterios de aceptación de cada historia, uno por uno, con el programa instalado. Esta es una sesión real con Caserito v2, que recorre los criterios principales de las historias HU-01, HU-02, HU-04 y HU-05:
 
 ```{.text .salida}
-=== Kiosko v2.0.0 ===
+=== Caserito v2.0.0 ===
 1. Registrar venta
 2. Ver catálogo y stock
 3. Reporte del día
@@ -131,12 +131,12 @@ El producto se entrega con todo lo que alguien necesita para usarlo y continuarl
 
 : Lista de verificación de la entrega del producto {tbl-colwidths="[8,92]"}
 
-El README es la puerta de entrada del producto. El de Kiosko v2 está en el repositorio y sigue la plantilla del Anexo A.
+El README es la puerta de entrada del producto. El de Caserito v2 está en el repositorio y sigue la plantilla del Anexo A.
 
 ::: {.callout-warning .error title="Errores que vi como ayudante"}
 **1. La demostración sin ensayar.** El día de la presentación, la base de datos está vacía, falta una biblioteca en la computadora del aula o el proyector no muestra la terminal. *Cómo evitarlo:* ensayen la demostración completa el día anterior, **en otra computadora**, instalando desde la versión publicada.
 
-**2. El README de la primera semana.** Dice «Proyecto de Kiosko. En construcción» y explica cómo ejecutar un archivo que ya no existe. *Cómo evitarlo:* incluyan «el README explica lo nuevo» en la Definición de Terminado, como en el capítulo 4.
+**2. El README de la primera semana.** Dice «Proyecto de Caserito. En construcción» y explica cómo ejecutar un archivo que ya no existe. *Cómo evitarlo:* incluyan «el README explica lo nuevo» en la Definición de Terminado, como en el capítulo 4.
 
 **3. Entregar `main` en lugar de una versión.** El docente descarga el repositorio una semana después y encuentra cambios hechos después de la entrega, o una rama a medio fusionar. *Cómo evitarlo:* entreguen siempre el enlace a la versión publicada, que apunta a un commit fijo.
 :::
@@ -156,7 +156,7 @@ Hagan la revisión final de su propio proyecto con la tabla de criterios de acep
 :::
 
 ::: {.callout-note .reto-desafio title="Reto 10.3 · Desafío · en equipo"}
-Diseñen la versión 3 de Kiosko: una interfaz web en lugar de la consola. Escriban las historias, decidan qué capa cambia y cuál no (capítulo 5) y estimen cuántos sprints llevaría. No hace falta programarla: la entrega es el plan.
+Diseñen la versión 3 de Caserito: una interfaz web en lugar de la consola. Escriban las historias, decidan qué capa cambia y cuál no (capítulo 5) y estimen cuántos sprints llevaría. No hace falta programarla: la entrega es el plan.
 :::
 
 ::: {.callout-important .ia title="IA con criterio"}
@@ -181,5 +181,5 @@ Las herramientas van a cambiar. Dentro de unos años quizás no uses Ruff, ni Gi
 :::
 
 ::: {.callout-note title="Código QR"}
-![](img/qr-cap10.png){width=15%} Repositorio de Kiosko v2: <https://github.com/IgnacioZDev7/aprender-haciendo/tree/main/kiosko/v2>
+![](img/qr-cap10.png){width=15%} Repositorio de Caserito v2: <https://github.com/IgnacioZDev7/aprender-haciendo/tree/main/caserito/v2>
 :::

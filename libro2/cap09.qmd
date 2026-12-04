@@ -7,7 +7,7 @@
 :::
 
 ::: {.callout-note .problema title="Problema de inicio"}
-El equipo acordó ejecutar `pytest` antes de cada pull request. Durante dos semanas todos cumplieron. El jueves de la entrega, con apuro, Ana fusionó un cambio sin probarlo «porque era chiquito». El viernes, frente al docente, Kiosko no arrancó. ¿Cómo se convierte un acuerdo que depende de la memoria en algo que no puede olvidarse?
+El equipo acordó ejecutar `pytest` antes de cada pull request. Durante dos semanas todos cumplieron. El jueves de la entrega, con apuro, Ana fusionó un cambio sin probarlo «porque era chiquito». El viernes, frente al docente, Caserito no arrancó. ¿Cómo se convierte un acuerdo que depende de la memoria en algo que no puede olvidarse?
 :::
 
 ## Integración continua
@@ -22,10 +22,10 @@ La clave está en «un servidor»: la comprobación no depende de que alguien se
 
 GitHub incluye un servicio de integración continua llamado **GitHub Actions**, gratuito para repositorios públicos. Se configura con archivos de texto en formato **YAML** dentro de la carpeta `.github/workflows/` del repositorio. Cada archivo describe un **flujo de trabajo** (*workflow*): cuándo se ejecuta y qué pasos sigue.
 
-Este es el flujo real que prueba Kiosko en el repositorio de este libro:
+Este es el flujo real que prueba Caserito en el repositorio de este libro:
 
 ```{.yaml}
-name: Pruebas de Kiosko
+name: Pruebas de Caserito
 
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
         python-version: ["3.12", "3.13"]
     defaults:
       run:
-        working-directory: kiosko/v2
+        working-directory: caserito/v2
     steps:
       - name: Descargar el código
         uses: actions/checkout@v4
@@ -58,15 +58,15 @@ jobs:
           ruff check .
           ruff format --check .
 
-      - name: Ejecutar pruebas de Kiosko v2
-        run: pytest --cov=kiosko
+      - name: Ejecutar pruebas de Caserito v2
+        run: pytest --cov=caserito
 ```
 
 Se lee de arriba hacia abajo:
 
 - **`on`**: cuándo se ejecuta. Aquí, en cada `push` a `main` y en cada pull request.
 - **`jobs`**: los trabajos. Hay uno, `pruebas`, que corre en una máquina virtual con Ubuntu (`runs-on`).
-- **`strategy.matrix`**: ejecuta el trabajo **dos veces**, con Python 3.12 y 3.13. Así sabes que Kiosko funciona en las dos versiones que pide su `pyproject.toml`.
+- **`strategy.matrix`**: ejecuta el trabajo **dos veces**, con Python 3.12 y 3.13. Así sabes que Caserito funciona en las dos versiones que pide su `pyproject.toml`.
 - **`steps`**: los pasos, en orden. Los que dicen `uses` usan acciones ya hechas por otros (descargar el código, instalar Python); los que dicen `run` ejecutan comandos, los mismos que escribes en tu terminal.
 
 En YAML, la **sangría es parte de la sintaxis**, como en Python, y se usan espacios, nunca tabulaciones. La mayoría de los errores al escribir un flujo son de sangría.
@@ -92,24 +92,24 @@ Agrega al README la **insignia** (*badge*) del flujo: una pequeña imagen que mu
 
 ## Versiones con significado
 
-Cuando Kiosko se entrega a Don Julio, necesita un nombre que diga **qué** se entregó: «la versión del viernes» no sirve. El **versionado semántico** (Preston-Werner, s. f.) usa tres números, `MAYOR.MENOR.PARCHE`, con reglas precisas:
+Cuando Caserito se entrega a Don Julio, necesita un nombre que diga **qué** se entregó: «la versión del viernes» no sirve. El **versionado semántico** (Preston-Werner, s. f.) usa tres números, `MAYOR.MENOR.PARCHE`, con reglas precisas:
 
-| Se incrementa… | Cuando… | Ejemplo en Kiosko |
+| Se incrementa… | Cuando… | Ejemplo en Caserito |
 |---|---|---|
 | PARCHE | Se corrige un error sin cambiar cómo se usa. | 2.0.0 → 2.0.1: el reporte sumaba mal las ventas anuladas. |
 | MENOR | Se agrega funcionalidad compatible con lo anterior. | 2.0.1 → 2.1.0: nueva opción para exportar el mes. |
 | MAYOR | Hay un cambio incompatible: lo anterior deja de funcionar igual. | 1.x → 2.0.0: los datos pasan de CSV a SQLite. |
 
-: Versionado semántico aplicado a Kiosko {tbl-colwidths="[16,40,44]"}
+: Versionado semántico aplicado a Caserito {tbl-colwidths="[16,40,44]"}
 
-El número de versión vive en un solo lugar del código, `kiosko/__init__.py` (`__version__ = "2.0.0"`), y la interfaz lo muestra en el título del menú.
+El número de versión vive en un solo lugar del código, `caserito/__init__.py` (`__version__ = "2.0.0"`), y la interfaz lo muestra en el título del menú.
 
 ### Etiquetas y versiones publicadas
 
 En Git, una versión se marca con una **etiqueta** (*tag*) sobre el commit exacto que se entrega:
 
 ```{.bash .terminal}
-git tag -a v2.0.0 -m "Kiosko 2.0.0: ventas en SQLite, stock y anulación"
+git tag -a v2.0.0 -m "Caserito 2.0.0: ventas en SQLite, stock y anulación"
 git push origin v2.0.0
 ```
 
@@ -121,7 +121,7 @@ El archivo `pyproject.toml`, que ya usaste para configurar Ruff y pytest, tambi�
 
 ```{.toml}
 [project]
-name = "kiosko"
+name = "caserito"
 version = "2.0.0"
 requires-python = ">=3.12"
 dependencies = []
@@ -130,10 +130,10 @@ dependencies = []
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
 
 [project.scripts]
-kiosko = "kiosko.cli:main"
+caserito = "caserito.cli:main"
 ```
 
-Con esto, cualquier persona instala Kiosko desde la carpeta del proyecto con `pip install .` y lo ejecuta escribiendo simplemente `kiosko` en la terminal. Quien quiera desarrollar instala también las herramientas con `pip install -e ".[dev]"`. Lista vacía de `dependencies` significa que Kiosko solo usa la biblioteca estándar de Python; si algún día usa una biblioteca externa, va declarada ahí, y nunca más «en mi computadora sí funciona».
+Con esto, cualquier persona instala Caserito desde la carpeta del proyecto con `pip install .` y lo ejecuta escribiendo simplemente `caserito` en la terminal. Quien quiera desarrollar instala también las herramientas con `pip install -e ".[dev]"`. Lista vacía de `dependencies` significa que Caserito solo usa la biblioteca estándar de Python; si algún día usa una biblioteca externa, va declarada ahí, y nunca más «en mi computadora sí funciona».
 
 ## Publicar la documentación
 
@@ -169,15 +169,15 @@ Publica la versión 1.0.0 de tu proyecto: etiqueta en Git, versión publicada en
 **Verifica la respuesta:** los asistentes suelen proponer versiones de acciones (`@v3`, `@v4`) que pueden estar desactualizadas. Revisa la versión vigente en la página de cada acción en GitHub. Y nunca pegues en un chat de IA el contenido de tus *secrets*.
 :::
 
-## Avance de Kiosko v2: listo para entregar
+## Avance de Caserito v2: listo para entregar
 
-Al terminar este capítulo, cada pull request de Kiosko ejecuta automáticamente Ruff y las 19 pruebas con dos versiones de Python; `main` está protegida; el número de versión está en un solo lugar, y el paquete se instala con un comando. La Definición de Terminado incorpora una casilla nueva:
+Al terminar este capítulo, cada pull request de Caserito ejecuta automáticamente Ruff y las 19 pruebas con dos versiones de Python; `main` está protegida; el número de versión está en un solo lugar, y el paquete se instala con un comando. La Definición de Terminado incorpora una casilla nueva:
 
 ```text
 [ ] La integración continua está en verde en el pull request.
 ```
 
-Solo falta lo más importante: comprobar que Kiosko v2 cumple lo que Don Julio pidió. Eso es el capítulo 10.
+Solo falta lo más importante: comprobar que Caserito v2 cumple lo que Don Julio pidió. Eso es el capítulo 10.
 
 ::: {.callout-note .resumen title="Resumen"}
 - La integración continua comprueba automáticamente cada cambio en un servidor, sin depender de la memoria de nadie.

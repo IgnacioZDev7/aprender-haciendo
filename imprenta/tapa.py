@@ -33,8 +33,8 @@ LIBROS = {
    sub="Lógica y Python con retos guiados", autor_sub="Manual práctico · primeros semestres",
    vol="1", acento="#3DDC84", ok="#1E8C55", codec="rgba(61,220,132,.5)", glow="rgba(61,220,132,.16)",
    rot="-4deg", sello="#D9483B", sx="418px", sy="250px", srot="12deg",
-   sello_txt="PAGADO<small>CON PRÁCTICA</small>", codigo="../kiosko/v1/kiosko.py",
-   ticket=('<div class="c tienda">Kiosko</div><div class="c dim">Tienda de Don Julio · Ticket 0001</div><div class="hr"></div>'
+   sello_txt="PAGADO<small>CON PRÁCTICA</small>", codigo="../caserito/v1/caserito.py",
+   ticket=('<div class="c tienda">Caserito</div><div class="c dim">Tienda de Don Julio · Ticket 0001</div><div class="hr"></div>'
      + '<div class="row dim"><span>CANT DESCRIPCIÓN</span><span></span></div>'
      + fila("1 x  algoritmos","✓")+fila("1 x  variables y tipos","✓")+fila("1 x  if / elif / else","✓")
      + fila("1 x  while y for","✓")+fila("1 x  funciones","✓")+fila("1 x  listas y dicts","✓")
@@ -47,8 +47,8 @@ LIBROS = {
    sub="Desarrollo de software paso a paso", autor_sub="Manual práctico · nivel intermedio",
    vol="2", acento="#FFB547", ok="#1E8C55", codec="rgba(255,181,71,.48)", glow="rgba(255,181,71,.15)",
    rot="3.5deg", sello="#1E8C55", sx="60px", sy="262px", srot="-12deg",
-   sello_txt="APROBADO<small>REVISIÓN DE CÓDIGO</small>", codigo="../kiosko/v2/kiosko/almacen.py",
-   ticket=('<div class="c tienda">Kiosko v2</div><div class="c dim">$ git log --oneline · rama main</div><div class="hr"></div>'
+   sello_txt="APROBADO<small>REVISIÓN DE CÓDIGO</small>", codigo="../caserito/v2/caserito/almacen.py",
+   ticket=('<div class="c tienda">Caserito v2</div><div class="c dim">$ git log --oneline · rama main</div><div class="hr"></div>'
      + fila("9f3c2a1 historias de usuario","✓")+fila("4b7e910 tablero y sprints","✓")+fila("c95d1b4 diseño en capas","✓")
      + fila("3f0e6aa código limpio","✓")+fila("a41c9d2 19 pruebas pytest","✓")+fila("7be20f1 SQLite + transacción","✓")
      + fila("e2d8b55 integración continua","✓")+fila("1a0f7c3 tag v2.0.0","✓")

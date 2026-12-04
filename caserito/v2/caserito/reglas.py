@@ -1,4 +1,4 @@
-"""Reglas de negocio de Kiosko. Funciones puras: no leen ni escriben datos."""
+"""Reglas de negocio de Caserito. Funciones puras: no leen ni escriben datos."""
 
 UMBRAL_DESCUENTO_ALTO = 200
 UMBRAL_DESCUENTO_MEDIO = 100

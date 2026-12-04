@@ -1,8 +1,8 @@
 # Presentación {.unnumbered}
 
-*Programar desde cero* es el primer libro de la serie «Aprender Haciendo»: un manual práctico para estudiantes de los primeros semestres que aprenden a programar con Python. Cada capítulo empieza con un problema real, lo resuelve paso a paso, muestra los errores que más se repiten en el aula y termina con retos por niveles y un avance de Kiosko, el proyecto que crece a lo largo del libro.
+*Programar desde cero* es el primer libro de la serie «Aprender Haciendo»: un manual práctico para estudiantes de los primeros semestres que aprenden a programar con Python. Cada capítulo empieza con un problema real, lo resuelve paso a paso, muestra los errores que más se repiten en el aula y termina con retos por niveles y un avance de Caserito, el proyecto que crece a lo largo del libro.
 
-Esta edición está disponible en dos formatos generados a partir de los mismos archivos fuente: la **versión web**, que puedes leer en el navegador y donde puedes copiar el código con un clic, y la **versión PDF** en tamaño A5, para imprimir o leer sin conexión. El código de Kiosko y sus pruebas están en el repositorio del libro.
+Esta edición está disponible en dos formatos generados a partir de los mismos archivos fuente: la **versión web**, que puedes leer en el navegador y donde puedes copiar el código con un clic, y la **versión PDF** en tamaño A5, para imprimir o leer sin conexión. El código de Caserito y sus pruebas están en el repositorio del libro.
 
 ::: {.callout-note title="Estado de esta edición"}
 Versión 1.0, diciembre de 2026.

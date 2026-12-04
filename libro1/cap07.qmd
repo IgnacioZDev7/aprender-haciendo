@@ -7,7 +7,7 @@
 :::
 
 ::: {.callout-note .problema title="Problema de inicio"}
-Don Julio vende 40 productos. Cada vez que registra una venta, Kiosko le pide el precio del pan, aunque el pan cuesta lo mismo desde hace meses. ¿Vas a crear 40 variables, `precio_pan`, `precio_leche`, `precio_queso`…? ¿Y cómo recorres 40 variables con un `for`?
+Don Julio vende 40 productos. Cada vez que registra una venta, Caserito le pide el precio del pan, aunque el pan cuesta lo mismo desde hace meses. ¿Vas a crear 40 variables, `precio_pan`, `precio_leche`, `precio_queso`…? ¿Y cómo recorres 40 variables con un `for`?
 :::
 
 ## Listas: varios valores con un solo nombre
@@ -195,12 +195,12 @@ Don Julio tiene el stock de cada producto en un diccionario: `stock = {"pan": 12
 **Verifica la respuesta:** revisa que los precios tengan sentido para tu ciudad; los modelos de lenguaje pueden inventar precios con total seguridad. Los datos que te dé son material de práctica, no información confiable.
 :::
 
-## Avance de Kiosko (v0.7)
+## Avance de Caserito (v0.7)
 
-Kiosko ahora tiene un catálogo. El cajero solo escribe el nombre del producto y la cantidad; el precio lo pone el programa. Además, cada venta se guarda en una lista para el reporte del día. Las funciones de la versión 0.6 que no cambian se omiten para ahorrar espacio:
+Caserito ahora tiene un catálogo. El cajero solo escribe el nombre del producto y la cantidad; el precio lo pone el programa. Además, cada venta se guarda en una lista para el reporte del día. Las funciones de la versión 0.6 que no cambian se omiten para ahorrar espacio:
 
 ```python
-# Kiosko v0.7: catálogo de productos con un diccionario
+# Caserito v0.7: catálogo de productos con un diccionario
 catalogo = {"pan": 0.5, "leche": 6.0, "queso": 45.0, "arroz": 9.5}
 ventas_del_dia = []   # lista con el total de cada venta
 

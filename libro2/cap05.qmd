@@ -7,12 +7,12 @@
 :::
 
 ::: {.callout-note .problema title="Problema de inicio"}
-Ana trabaja en el total del día y Luis en el stock bajo. Los dos modifican `kiosko.py`, el único archivo del proyecto. Cada pull request tiene conflictos, aunque sus historias no tienen nada que ver entre sí. ¿El problema es Git, o es la forma en que está organizado el código?
+Ana trabaja en el total del día y Luis en el stock bajo. Los dos modifican `caserito.py`, el único archivo del proyecto. Cada pull request tiene conflictos, aunque sus historias no tienen nada que ver entre sí. ¿El problema es Git, o es la forma en que está organizado el código?
 :::
 
 ## Por qué diseñar
 
-En el Libro 1, Kiosko v1.0 llegó a 150 líneas en un archivo, ordenadas en secciones. Para una persona, eso alcanza. Pero el problema de inicio muestra lo que pasa cuando un equipo trabaja sobre un solo archivo: cualquier cambio toca el mismo lugar, los conflictos se multiplican y nadie se anima a modificar una parte por miedo a romper otra.
+En el Libro 1, Caserito v1.0 llegó a 150 líneas en un archivo, ordenadas en secciones. Para una persona, eso alcanza. Pero el problema de inicio muestra lo que pasa cuando un equipo trabaja sobre un solo archivo: cualquier cambio toca el mismo lugar, los conflictos se multiplican y nadie se anima a modificar una parte por miedo a romper otra.
 
 **Diseñar** es decidir cómo se divide el sistema en partes y cómo se comunican esas partes, **antes** de escribir el código nuevo. Sommerville (2011) lo ubica entre la especificación y la implementación, y en la práctica ágil se hace de a poco: lo justo para la siguiente entrega, revisado en cada sprint. No hace falta un documento de cincuenta páginas; hace falta que el equipo sepa dónde va cada cosa.
 
@@ -20,7 +20,7 @@ En el Libro 1, Kiosko v1.0 llegó a 150 líneas en un archivo, ordenadas en secc
 
 Un **módulo** es un archivo `.py` que agrupa funciones relacionadas. En Python, cualquier archivo es un módulo que otro puede importar. La pregunta de diseño es: ¿qué va junto?
 
-Una regla práctica es darle a cada módulo **una sola razón para cambiar**. Mira las razones por las que Kiosko podría cambiar en los próximos meses:
+Una regla práctica es darle a cada módulo **una sola razón para cambiar**. Mira las razones por las que Caserito podría cambiar en los próximos meses:
 
 | Si cambia… | ¿Qué parte del código se toca? |
 |---|---|
@@ -28,7 +28,7 @@ Una regla práctica es darle a cada módulo **una sola razón para cambiar**. Mi
 | La forma de guardar los datos (de CSV a base de datos) | El acceso a datos |
 | La forma de interactuar (de consola a una página web) | La interfaz |
 
-: Razones de cambio de Kiosko {tbl-colwidths="[56,44]"}
+: Razones de cambio de Caserito {tbl-colwidths="[56,44]"}
 
 Tres razones, tres módulos. Así nace el diseño en **capas**, uno de los más usados en sistemas de gestión:
 
@@ -38,7 +38,7 @@ Tres razones, tres módulos. Así nace el diseño en **capas**, uno de los más 
 | Datos | `almacen.py` | Guardar y leer productos y ventas. | Reglas |
 | Reglas del negocio | `reglas.py` | Descuentos, stock mínimo. Funciones puras. | Nada |
 
-: Las tres capas de Kiosko v2 {tbl-colwidths="[18,18,40,24]"}
+: Las tres capas de Caserito v2 {tbl-colwidths="[18,18,40,24]"}
 
 La última columna es la más importante: las dependencias van **en una sola dirección**, de arriba hacia abajo. `reglas.py` no importa nada del proyecto; no sabe si hay una base de datos ni si hay una consola. Por eso es el módulo más fácil de probar y el más estable.
 
@@ -78,19 +78,19 @@ Si mañana las ventas pasan a una base de datos, hay que cambiar la interfaz, au
 print(f"Total: {almacen.total_del_dia(con, hoy):.2f}")
 ```
 
-Cuando en el capítulo 8 Kiosko pase de CSV a SQLite, esta línea no va a cambiar. Ese es el beneficio concreto del bajo acoplamiento.
+Cuando en el capítulo 8 Caserito pase de CSV a SQLite, esta línea no va a cambiar. Ese es el beneficio concreto del bajo acoplamiento.
 
 ## Un proyecto como paquete
 
-Cuando un programa tiene varios módulos, se agrupan en un **paquete**: una carpeta con un archivo `__init__.py`. Esta es la estructura de Kiosko v2:
+Cuando un programa tiene varios módulos, se agrupan en un **paquete**: una carpeta con un archivo `__init__.py`. Esta es la estructura de Caserito v2:
 
 ```text
-kiosko/v2/
+caserito/v2/
 ├── pyproject.toml        configuración del proyecto (capítulo 9)
 ├── README.md
-├── kiosko/             el paquete
+├── caserito/             el paquete
 │   ├── __init__.py       versión del paquete
-│   ├── __main__.py       permite ejecutar: python -m kiosko
+│   ├── __main__.py       permite ejecutar: python -m caserito
 │   ├── reglas.py
 │   ├── almacen.py
 │   └── cli.py
@@ -102,14 +102,14 @@ kiosko/v2/
 Dentro del paquete, los módulos se importan por su nombre completo:
 
 ```{.python}
-from kiosko import reglas
+from caserito import reglas
 
 porcentaje = reglas.calcular_descuento(140)
 ```
 
 Escribir `reglas.calcular_descuento` en lugar de importar la función suelta tiene una ventaja de lectura: cuando ves la llamada, sabes de qué módulo viene.
 
-El archivo `__main__.py` tiene dos líneas: importa `main` desde `cli.py` y la llama. Gracias a él, desde la carpeta `kiosko/v2` el programa se ejecuta con `python -m kiosko`.
+El archivo `__main__.py` tiene dos líneas: importa `main` desde `cli.py` y la llama. Gracias a él, desde la carpeta `caserito/v2` el programa se ejecuta con `python -m caserito`.
 
 ## El modelo de datos
 
@@ -121,7 +121,7 @@ Diseñar también es decidir **qué datos** guarda el sistema y cómo se relacio
 | Venta | fecha, total, ¿anulada? | Tiene una o más líneas. |
 | Línea de venta | cantidad, importe | Pertenece a una venta y se refiere a un producto. |
 
-: Entidades de Kiosko v2 {tbl-colwidths="[20,34,46]"}
+: Entidades de Caserito v2 {tbl-colwidths="[20,34,46]"}
 
 ¿Por qué separar venta y línea de venta? Porque una venta tiene **varios** productos. En el CSV del Libro 1, cada producto era una fila suelta y no había forma de saber cuáles se compraron juntos, ni de anular una compra completa. En el capítulo 8 este modelo se convierte en tablas de una base de datos.
 
@@ -140,11 +140,11 @@ Antes de programar una historia, escribe en el pull request una frase de diseño
 ## Retos
 
 ::: {.callout-note .reto-basico title="Reto 5.1 · Básico"}
-Toma Kiosko v1.0 (Anexo B del Libro 1) y clasifica cada función en una de las tres capas: presentación, datos o reglas del negocio. ¿Hay alguna que mezcle dos capas?
+Toma Caserito v1.0 (Anexo B del Libro 1) y clasifica cada función en una de las tres capas: presentación, datos o reglas del negocio. ¿Hay alguna que mezcle dos capas?
 :::
 
 ::: {.callout-note .reto-intermedio title="Reto 5.2 · Intermedio"}
-Divide Kiosko v1.0 en el paquete de tres módulos de este capítulo, sin cambiar lo que hace el programa. Comprueba que `python -m kiosko` sigue funcionando y que ningún módulo de una capa inferior importa uno de una capa superior.
+Divide Caserito v1.0 en el paquete de tres módulos de este capítulo, sin cambiar lo que hace el programa. Comprueba que `python -m caserito` sigue funcionando y que ningún módulo de una capa inferior importa uno de una capa superior.
 :::
 
 ::: {.callout-note .reto-desafio title="Reto 5.3 · Desafío · en equipo"}
@@ -159,12 +159,12 @@ Dibujen el diagrama de módulos de su proyecto de otra materia, con flechas de d
 **Verifica la respuesta:** las IA tienden a recomendar arquitecturas «de empresa» para proyectos pequeños. Contrasta cada sugerencia con el error 3: ¿lo necesitan tus historias de este sprint?
 :::
 
-## Avance de Kiosko v2: el paquete en capas
+## Avance de Caserito v2: el paquete en capas
 
-El equipo convierte Kiosko v1.0 en el paquete `kiosko`. Este es el módulo de reglas completo; observa que los números «mágicos» de la versión 1 (100, 200, 5, 10) ahora son **constantes con nombre**, un cambio que se explica en el capítulo 6:
+El equipo convierte Caserito v1.0 en el paquete `caserito`. Este es el módulo de reglas completo; observa que los números «mágicos» de la versión 1 (100, 200, 5, 10) ahora son **constantes con nombre**, un cambio que se explica en el capítulo 6:
 
 ```{.python}
-"""Reglas de negocio de Kiosko. Funciones puras: no leen ni escriben datos."""
+"""Reglas de negocio de Caserito. Funciones puras: no leen ni escriben datos."""
 
 UMBRAL_DESCUENTO_ALTO = 200
 UMBRAL_DESCUENTO_MEDIO = 100
@@ -205,5 +205,5 @@ La historia HU-04 del primer sprint queda resuelta en dos piezas: la regla (`nec
 :::
 
 ::: {.callout-note title="Código QR"}
-![](img/qr-cap05.png){width=15%} Código del paquete Kiosko v2, separado en capas: <https://github.com/IgnacioZDev7/aprender-haciendo/tree/main/kiosko/v2/kiosko>
+![](img/qr-cap05.png){width=15%} Código del paquete Caserito v2, separado en capas: <https://github.com/IgnacioZDev7/aprender-haciendo/tree/main/caserito/v2/caserito>
 :::

@@ -15,6 +15,6 @@ La investigación también explica parte del porqué. Robins et al. (2003) obser
 - Los **errores que vi como ayudante**: los que se repiten cada semestre, con su causa y su solución.
 - **Retos por niveles** (Básico, Intermedio y Desafío) con insignias para registrar tu progreso.
 - La sección **IA con criterio**, para aprender con asistentes de IA sin que piensen por ti. La IA generativa ya cambió la forma en que se enseña y se aprende a programar, y la comunidad de educación en computación está discutiendo cómo adaptarse (Denny et al., 2024; Prather et al., 2023).
-- **Kiosko**, un programa que crece contigo de capítulo en capítulo.
+- **Caserito**, un programa que crece contigo de capítulo en capítulo.
 
 Ignacio Zarate

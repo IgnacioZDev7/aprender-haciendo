@@ -7,7 +7,7 @@
 :::
 
 ::: {.callout-note .problema title="Problema de inicio"}
-Kiosko v0.5 tiene más de 40 líneas en un solo bloque. Don Julio te pide un cambio pequeño: el descuento del 5 % ahora empieza en 150, no en 100. ¿Cuánto tardas en encontrar la línea que hay que cambiar? ¿Y si la regla de descuento estuviera copiada en dos lugares del programa?
+Caserito v0.5 tiene más de 40 líneas en un solo bloque. Don Julio te pide un cambio pequeño: el descuento del 5 % ahora empieza en 150, no en 100. ¿Cuánto tardas en encontrar la línea que hay que cambiar? ¿Y si la regla de descuento estuviera copiada en dos lugares del programa?
 :::
 
 ## Qué es una función
@@ -26,7 +26,7 @@ Se define con `def`, un nombre, paréntesis, dos puntos y un bloque indentado:
 
 ```{python}
 def saludar():
-    print("Bienvenido a Kiosko")
+    print("Bienvenido a Caserito")
 
 saludar()
 saludar()
@@ -189,19 +189,19 @@ Escribe `pedir_entero(mensaje, minimo)`: una función que pida un número con el
 :::
 
 ::: {.callout-important .ia title="IA con criterio"}
-**Pídele que revise tus nombres y tu división en funciones.** Cuando termines el avance de Kiosko:
+**Pídele que revise tus nombres y tu división en funciones.** Cuando termines el avance de Caserito:
 
 *«Este es mi programa dividido en funciones. Sin reescribirlo, dime qué función hace más de una cosa y qué nombres no explican bien lo que hacen.»*
 
 **Verifica la respuesta:** no aceptes un cambio solo porque «suena profesional». Por cada sugerencia, pregúntate si el código queda más fácil de leer **para ti** y si las pruebas siguen pasando después del cambio.
 :::
 
-## Avance de Kiosko (v0.6)
+## Avance de Caserito (v0.6)
 
 El programa es el mismo de la versión 0.5, pero ordenado. Las funciones de cálculo están arriba, con sus pruebas, y el programa principal queda corto y legible:
 
 ```python
-# Kiosko v0.6: el código ordenado en funciones
+# Caserito v0.6: el código ordenado en funciones
 
 def calcular_descuento(subtotal):
     """Porcentaje de descuento según el subtotal de la compra."""
@@ -216,7 +216,7 @@ def aplicar_descuento(subtotal, porcentaje):
     return round(subtotal * (1 - porcentaje / 100), 2)
 
 def mostrar_menu():
-    print("=== Kiosko ===")
+    print("=== Caserito ===")
     print("1. Registrar venta")
     print("2. Salir")
 
@@ -257,7 +257,7 @@ print(f"Ventas del día: {ventas_del_dia}. Total: {total_del_dia:.2f}")
 ```
 
 ```{.text .salida}
-=== Kiosko ===
+=== Caserito ===
 1. Registrar venta
 2. Salir
 Elige una opción: 1
@@ -267,7 +267,7 @@ Cantidad: 2
 Producto (vacío para cerrar la venta):
 Subtotal: 12.00  Descuento: 0 %
 Total a pagar: 12.00
-=== Kiosko ===
+=== Caserito ===
 1. Registrar venta
 2. Salir
 Elige una opción: 2
@@ -276,7 +276,7 @@ Ventas del día: 1. Total: 12.00
 
 Vuelve al problema de inicio: si el descuento del 5 % ahora empieza en 150, cambias una sola línea de `calcular_descuento`, actualizas su prueba y listo. Ese es el beneficio de ordenar el código.
 
-Hay una molestia que sigue ahí: cada vez hay que escribir el precio del pan a mano. En el capítulo 7 Kiosko va a tener un catálogo de productos con sus precios.
+Hay una molestia que sigue ahí: cada vez hay que escribir el precio del pan a mano. En el capítulo 7 Caserito va a tener un catálogo de productos con sus precios.
 
 ::: {.callout-note .resumen title="Resumen"}
 - `def` define una función; el código se ejecuta solo cuando la llamas con paréntesis.

@@ -1,4 +1,4 @@
-# Kiosko v2
+# Caserito v2
 
 Sistema de ventas para una tienda de barrio: catálogo con stock, ventas de varios productos con descuento automático, anulación de ventas, reporte del día y exportación mensual a CSV. Es el proyecto del Libro 2, *Del programa al producto*.
 
@@ -11,16 +11,16 @@ pip install .
 ## Uso
 
 ```
-kiosko          # o: python -m kiosko
+caserito          # o: python -m caserito
 ```
 
-Los datos se guardan en `kiosko.db` (SQLite) en la carpeta actual. La primera vez se carga un catálogo de ejemplo.
+Los datos se guardan en `caserito.db` (SQLite) en la carpeta actual. La primera vez se carga un catálogo de ejemplo.
 
 ## Desarrollo
 
 ```
 pip install -e ".[dev]"
-pytest --cov=kiosko
+pytest --cov=caserito
 ruff check .
 ruff format .
 ```
@@ -29,9 +29,9 @@ ruff format .
 
 | Módulo | Capa | Responsabilidad |
 |---|---|---|
-| `kiosko/reglas.py` | Reglas del negocio | Descuentos y stock mínimo (funciones puras) |
-| `kiosko/almacen.py` | Datos | SQLite: productos, ventas, reportes |
-| `kiosko/cli.py` | Presentación | Menú de consola |
+| `caserito/reglas.py` | Reglas del negocio | Descuentos y stock mínimo (funciones puras) |
+| `caserito/almacen.py` | Datos | SQLite: productos, ventas, reportes |
+| `caserito/cli.py` | Presentación | Menú de consola |
 
 ## Estado de las historias
 

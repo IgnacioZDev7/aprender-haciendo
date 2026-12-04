@@ -2,7 +2,7 @@ import csv
 
 import pytest
 
-from kiosko import almacen
+from caserito import almacen
 
 
 def test_registrar_venta_descuenta_stock(con):

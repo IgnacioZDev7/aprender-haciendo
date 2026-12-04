@@ -7,7 +7,7 @@
 :::
 
 ::: {.callout-note .problema title="Problema de inicio"}
-Son las seis de la tarde y Kiosko registró 57 ventas. Se corta la luz. Cuando vuelve, Don Julio abre el programa y el total del día dice 0.00. ¿Dónde estaban las ventas? ¿Dónde deberían haber estado?
+Son las seis de la tarde y Caserito registró 57 ventas. Se corta la luz. Cuando vuelve, Don Julio abre el programa y el total del día dice 0.00. ¿Dónde estaban las ventas? ¿Dónde deberían haber estado?
 :::
 
 ## Memoria y disco
@@ -158,7 +158,7 @@ Escribe la función `total_archivo(nombre)` que lea un CSV con filas `producto,c
 :::
 
 ::: {.callout-note .reto-desafio title="Reto 8.3 · Desafío"}
-Guarda el catálogo de Kiosko en `catalogo.csv` (`producto,precio`) y modifica el programa para que lo **cargue** al iniciar, en lugar de tenerlo escrito en el código. Así Don Julio podrá cambiar un precio en Excel sin tocar Python. ¿Qué pasa si alguien deja una fila con el precio vacío?
+Guarda el catálogo de Caserito en `catalogo.csv` (`producto,precio`) y modifica el programa para que lo **cargue** al iniciar, en lugar de tenerlo escrito en el código. Así Don Julio podrá cambiar un precio en Excel sin tocar Python. ¿Qué pasa si alguien deja una fila con el precio vacío?
 :::
 
 ::: {.callout-important .ia title="IA con criterio"}
@@ -169,12 +169,12 @@ Guarda el catálogo de Kiosko en `catalogo.csv` (`producto,precio`) y modifica e
 **Verifica la respuesta:** los mensajes de error de Python son difíciles para los principiantes y la investigación lo documenta hace años (Becker et al., 2019). Usa la explicación para entender el mensaje, pero confirma la causa tú mismo: abre el archivo, mira la carpeta, imprime la línea problemática.
 :::
 
-## Avance de Kiosko (v0.8)
+## Avance de Caserito (v0.8)
 
 Cada venta se guarda en `ventas.csv` en el momento en que se registra, con la fecha y la hora. Si se corta la luz, se pierde como máximo la venta que se estaba escribiendo. Se muestran solo las funciones nuevas:
 
 ```python
-# Kiosko v0.8: guardar las ventas en un archivo
+# Caserito v0.8: guardar las ventas en un archivo
 import csv
 from datetime import datetime
 

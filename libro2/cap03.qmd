@@ -88,7 +88,7 @@ Una historia como *«Como usuario quiero que el programa sea fácil de usar»* f
 
 Una lista de historias siempre tiene más trabajo del que cabe en el tiempo disponible. Una forma simple de priorizar es ubicar cada historia según su **valor** para el usuario y el **esfuerzo** que requiere:
 
-![Matriz de valor y esfuerzo con las historias de Kiosko v2. Elaboración propia.](img/l2_matriz.png){width=88%}
+![Matriz de valor y esfuerzo con las historias de Caserito v2. Elaboración propia.](img/l2_matriz.png){width=88%}
 
 Las historias de mucho valor y poco esfuerzo van primero. Las de mucho valor y mucho esfuerzo se dividen en historias más pequeñas. Las de poco valor y mucho esfuerzo se dejan para el final, o se descartan.
 
@@ -122,9 +122,9 @@ Tomen el enunciado del proyecto de otra materia y conviértanlo en una lista de 
 **Verifica la respuesta:** las preguntas que te sugiera son para tu cliente, no para la IA. Si la IA «responde» por el cliente, estás inventando requisitos: la decisión final siempre se valida con quien va a usar el sistema.
 :::
 
-## Avance de Kiosko v2: la lista de historias
+## Avance de Caserito v2: la lista de historias
 
-Esta es la primera versión de la lista priorizada de Kiosko v2. Cada historia tiene su número, que se usará en el nombre de la rama (por ejemplo, `hu-04-stock-bajo`).
+Esta es la primera versión de la lista priorizada de Caserito v2. Cada historia tiene su número, que se usará en el nombre de la rama (por ejemplo, `hu-04-stock-bajo`).
 
 | N.º | Historia | Valor | Esfuerzo |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Esta es la primera versión de la lista priorizada de Kiosko v2. Cada historia t
 | HU-05 | Como cajero quiero anular una venta para corregir un error de registro. | Medio | Medio |
 | HU-06 | Como dueño quiero exportar las ventas del mes para entregarlas a mi contador. | Bajo | Medio |
 
-: Lista inicial de historias de usuario de Kiosko v2 {tbl-colwidths="[10,58,16,16]"}
+: Lista inicial de historias de usuario de Caserito v2 {tbl-colwidths="[10,58,16,16]"}
 
 
 En la siguiente entrega, el equipo tomará las historias HU-02 y HU-04 (mucho valor, poco esfuerzo) y empezará a dividir la HU-01.

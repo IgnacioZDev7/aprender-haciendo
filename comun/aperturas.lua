@@ -1,6 +1,6 @@
 -- Agrega la contraportada al final e inserta una página oscura de apertura antes de cada capítulo numerado
 -- (encabezados con id sec-capN, N >= 1). Solo en el PDF (Typst).
--- El fondo de cada apertura es un trozo distinto del código real de Kiosko,
+-- El fondo de cada apertura es un trozo distinto del código real de Caserito,
 -- indicado en _quarto.yml con la clave codigo-fondo.
 
 local function escapar_str(s)

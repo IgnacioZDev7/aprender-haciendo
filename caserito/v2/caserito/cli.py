@@ -1,8 +1,8 @@
-"""Interfaz de consola de Kiosko v2: solo conversa con el usuario."""
+"""Interfaz de consola de Caserito v2: solo conversa con el usuario."""
 
 from datetime import datetime
 
-from kiosko import __version__, almacen
+from caserito import __version__, almacen
 
 CATALOGO_INICIAL = {
     "pan": (0.5, 200),
@@ -86,11 +86,11 @@ OPCIONES = {
 }
 
 
-def main(ruta_db: str = "kiosko.db") -> None:
+def main(ruta_db: str = "caserito.db") -> None:
     con = almacen.conectar(ruta_db)
     cargar_catalogo_inicial(con)
     while True:
-        print(f"=== Kiosko v{__version__} ===")
+        print(f"=== Caserito v{__version__} ===")
         for clave, (texto, _) in OPCIONES.items():
             print(f"{clave}. {texto}")
         print("0. Salir")

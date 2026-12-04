@@ -1,4 +1,4 @@
-name: Pruebas de Kiosko
+name: Pruebas de Caserito
 
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
         python-version: ["3.12", "3.13"]
     defaults:
       run:
-        working-directory: kiosko/v2
+        working-directory: caserito/v2
     steps:
       - name: Descargar el código
         uses: actions/checkout@v4
@@ -31,9 +31,9 @@ jobs:
           ruff check .
           ruff format --check .
 
-      - name: Ejecutar pruebas de Kiosko v2
-        run: pytest --cov=kiosko
+      - name: Ejecutar pruebas de Caserito v2
+        run: pytest --cov=caserito
 
-      - name: Ejecutar pruebas de Kiosko v1
-        working-directory: kiosko/v1
-        run: python test_kiosko.py
+      - name: Ejecutar pruebas de Caserito v1
+        working-directory: caserito/v1
+        run: python test_caserito.py

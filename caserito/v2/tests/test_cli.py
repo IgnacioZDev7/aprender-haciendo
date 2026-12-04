@@ -1,4 +1,4 @@
-from kiosko import cli
+from caserito import cli
 
 
 def simular_teclado(monkeypatch, respuestas):

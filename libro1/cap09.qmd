@@ -7,7 +7,7 @@
 :::
 
 ::: {.callout-note .problema title="Problema de inicio"}
-Don Julio le pasó Kiosko a su sobrino para que lo reemplace una tarde. Al primer cliente, el sobrino escribió «tres» en la cantidad. El programa mostró unas líneas en rojo y se cerró. Las ventas de la mañana estaban guardadas, pero el sobrino ya no quiere tocar «esa cosa». ¿De quién fue el error: del sobrino o del programa?
+Don Julio le pasó Caserito a su sobrino para que lo reemplace una tarde. Al primer cliente, el sobrino escribió «tres» en la cantidad. El programa mostró unas líneas en rojo y se cerró. Las ventas de la mañana estaban guardadas, pero el sobrino ya no quiere tocar «esa cosa». ¿De quién fue el error: del sobrino o del programa?
 :::
 
 ## Tres tipos de errores
@@ -209,12 +209,12 @@ Te damos un programa de 30 líneas con tres errores escondidos: uno de sintaxis,
 **Verifica la respuesta:** escribir tu hipótesis primero es la clave; si le pides directamente la solución, practicas copiar, no depurar. Y si la IA propone envolver todo en un `try`/`except` genérico, ya sabes por el error 20 por qué no conviene.
 :::
 
-## Avance de Kiosko (v0.9)
+## Avance de Caserito (v0.9)
 
-Kiosko ya no se cae por un dato mal escrito ni por un archivo que falta. Las dos funciones nuevas de esta versión:
+Caserito ya no se cae por un dato mal escrito ni por un archivo que falta. Las dos funciones nuevas de esta versión:
 
 ```python
-# Kiosko v0.9: entradas robustas y archivo opcional
+# Caserito v0.9: entradas robustas y archivo opcional
 import csv
 
 ARCHIVO_VENTAS = "ventas.csv"
@@ -256,7 +256,7 @@ Cantidad registrada: 2
 
 Vuelve al problema de inicio: el sobrino escribió «tres» y la culpa fue del programa, que no estaba preparado para un error humano previsible. Un buen programa asume que las personas se equivocan y les ayuda a corregir.
 
-Ya tienes todas las piezas: decisiones, bucles, funciones, estructuras de datos, archivos y manejo de errores. En el capítulo 10 las juntas en Kiosko v1.0.
+Ya tienes todas las piezas: decisiones, bucles, funciones, estructuras de datos, archivos y manejo de errores. En el capítulo 10 las juntas en Caserito v1.0.
 
 ::: {.callout-note .resumen title="Resumen"}
 - Hay errores de sintaxis, de ejecución (excepciones) y de lógica; las pruebas son la única defensa contra los últimos.

@@ -27,7 +27,7 @@ Si en algún momento quieres otra explicación de los mismos temas, te recomiend
 Crea un archivo llamado `hola.py`, escribe esta línea y ejecútalo:
 
 ```{python}
-print("Hola, Kiosko")
+print("Hola, Caserito")
 ```
 
 `print()` es una **función**: un bloque de código que ya existe y que puedes usar escribiendo su nombre y, entre paréntesis, los datos que necesita. En este caso le pasas un texto y lo muestra en pantalla. Los textos van entre comillas, dobles o simples.
@@ -142,7 +142,7 @@ Lee los errores de abajo hacia arriba. La última línea dice **qué** pasó (el
 ## Retos
 
 ::: {.callout-note .reto-basico title="Reto 2.1 · Básico · autocorregible"}
-Escribe un programa que pida el nombre del cliente y lo salude así: `Bienvenido a Kiosko, Ana`.
+Escribe un programa que pida el nombre del cliente y lo salude así: `Bienvenido a Caserito, Ana`.
 :::
 
 ::: {.callout-note .reto-intermedio title="Reto 2.2 · Intermedio"}
@@ -168,12 +168,12 @@ print(b * 3)
 **Verifica la respuesta:** corrige tú el código y vuelve a ejecutarlo. Si el error desaparece, la explicación era correcta. Si aparece otro, ¡felicidades!: avanzaste un paso. Las guías de UNESCO para el uso de IA generativa en educación insisten en que la persona debe mantener el control del proceso de aprendizaje (Miao y Holmes, 2023).
 :::
 
-## Avance de Kiosko (v0.2)
+## Avance de Caserito (v0.2)
 
 Convertimos la primera parte del algoritmo del capítulo 1 en Python: pedir los datos de un producto y mostrarlos.
 
 ```python
-# Kiosko v0.2: registrar un producto
+# Caserito v0.2: registrar un producto
 nombre = input("Producto: ")
 precio = float(input("Precio unitario: "))
 cantidad = int(input("Cantidad: "))

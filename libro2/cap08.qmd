@@ -12,7 +12,7 @@ Don Julio pide anular una venta de ayer: el cliente devolvió los quesos. En el 
 
 ## Por qué una base de datos
 
-El archivo CSV del Libro 1 cumplió su función: los datos sobrevivían al cierre del programa. Pero con las historias de Kiosko v2 aparecen problemas que un archivo de texto no resuelve bien:
+El archivo CSV del Libro 1 cumplió su función: los datos sobrevivían al cierre del programa. Pero con las historias de Caserito v2 aparecen problemas que un archivo de texto no resuelve bien:
 
 | Necesidad | Con un CSV | Con una base de datos |
 |---|---|---|
@@ -23,7 +23,7 @@ El archivo CSV del Libro 1 cumplió su función: los datos sobrevivían al cierr
 
 : Archivo CSV frente a base de datos {tbl-colwidths="[30,35,35]"}
 
-**SQLite** es un motor de base de datos que guarda todo en un solo archivo y viene incluido en Python: no hay que instalar ni configurar un servidor. Es una de las bases de datos más usadas del mundo, presente en navegadores y teléfonos, y es ideal para una aplicación como Kiosko. Si el día de mañana la tienda crece a varias sucursales que comparten datos, el SQL que aprendes aquí sirve casi igual en motores con servidor, como PostgreSQL o MySQL.
+**SQLite** es un motor de base de datos que guarda todo en un solo archivo y viene incluido en Python: no hay que instalar ni configurar un servidor. Es una de las bases de datos más usadas del mundo, presente en navegadores y teléfonos, y es ideal para una aplicación como Caserito. Si el día de mañana la tienda crece a varias sucursales que comparten datos, el SQL que aprendes aquí sirve casi igual en motores con servidor, como PostgreSQL o MySQL.
 
 ## Tablas, filas y columnas
 
@@ -32,7 +32,7 @@ Una base de datos relacional organiza los datos en **tablas**. Cada tabla tiene 
 ```{python}
 import sqlite3
 
-con = sqlite3.connect(":memory:")   # en un programa real: "kiosko.db"
+con = sqlite3.connect(":memory:")   # en un programa real: "caserito.db"
 con.execute("""
     CREATE TABLE productos (
         id     INTEGER PRIMARY KEY,
@@ -44,7 +44,7 @@ con.execute("""
 print("Tabla creada")
 ```
 
-`sqlite3.connect("kiosko.db")` abre el archivo (o lo crea si no existe). En los ejemplos de este capítulo se usa `":memory:"`, una base temporal que vive en la memoria, igual que en las pruebas del capítulo 7.
+`sqlite3.connect("caserito.db")` abre el archivo (o lo crea si no existe). En los ejemplos de este capítulo se usa `":memory:"`, una base temporal que vive en la memoria, igual que en las pruebas del capítulo 7.
 
 Cada columna lleva **restricciones** que la base hace cumplir:
 
@@ -131,7 +131,7 @@ Con la f-string, la consulta que llega a la base es `WHERE nombre = 'x' OR '1'='
 
 ## Transacciones: todo o nada
 
-Una venta de Kiosko v2 hace varias escrituras: crea la venta, agrega una línea por producto y descuenta el stock de cada uno. Si el programa falla en medio, la base quedaría con una venta a medias. Una **transacción** agrupa varias operaciones para que se guarden **todas o ninguna**.
+Una venta de Caserito v2 hace varias escrituras: crea la venta, agrega una línea por producto y descuenta el stock de cada uno. Si el programa falla en medio, la base quedaría con una venta a medias. Una **transacción** agrupa varias operaciones para que se guarden **todas o ninguna**.
 
 En Python, la conexión se usa como administrador de contexto con `with`: si el bloque termina bien, confirma (*commit*); si ocurre una excepción, deshace todo lo del bloque (*rollback*):
 
@@ -185,7 +185,7 @@ Se lee así: por cada línea de venta, trae la fecha de su venta y el nombre de 
 
 **2. Olvidar el `commit`.** El programa inserta, muestra «guardado», se cierra… y los datos no están. *Por qué pasa:* los cambios quedaron en una transacción sin confirmar y, al cerrar la conexión, se descartan. *Cómo evitarlo:* usa `with con:` en toda escritura, que confirma sola al terminar el bloque.
 
-**3. Subir la base de datos al repositorio.** Cada integrante tiene datos distintos en su `kiosko.db` y cada pull request trae conflictos en un archivo binario que Git no puede fusionar. *Cómo evitarlo:* agrega `*.db` al `.gitignore` y que el programa cree las tablas al iniciar si no existen (`CREATE TABLE IF NOT EXISTS`).
+**3. Subir la base de datos al repositorio.** Cada integrante tiene datos distintos en su `caserito.db` y cada pull request trae conflictos en un archivo binario que Git no puede fusionar. *Cómo evitarlo:* agrega `*.db` al `.gitignore` y que el programa cree las tablas al iniciar si no existen (`CREATE TABLE IF NOT EXISTS`).
 :::
 
 ::: {.callout-tip .consejo title="Consejo de ayudante"}
@@ -199,7 +199,7 @@ Con DB Browser for SQLite, crea la tabla `productos` de este capítulo, inserta 
 :::
 
 ::: {.callout-note .reto-intermedio title="Reto 8.2 · Intermedio · autocorregible"}
-Escribe la función `migrar_csv(ruta_csv, con)` que lea el `ventas.csv` de Kiosko v1.0 y guarde cada fila en las tablas de la versión 2. Pruébala con una base `":memory:"` y un CSV de tres filas creado en `tmp_path`.
+Escribe la función `migrar_csv(ruta_csv, con)` que lea el `ventas.csv` de Caserito v1.0 y guarde cada fila en las tablas de la versión 2. Pruébala con una base `":memory:"` y un CSV de tres filas creado en `tmp_path`.
 :::
 
 ::: {.callout-note .reto-desafio title="Reto 8.3 · Desafío"}
@@ -214,7 +214,7 @@ Agrega a `almacen.py` la función `ranking_productos(con, mes)`, que devuelva lo
 **Verifica la respuesta:** ejecuta la consulta en DB Browser con los mismos datos y compara. Si le pides que escriba una consulta, revisa siempre dos cosas antes de usarla: que los valores vayan con `?` y que todo `UPDATE` o `DELETE` tenga su `WHERE`.
 :::
 
-## Avance de Kiosko v2: el almacén en SQLite
+## Avance de Caserito v2: el almacén en SQLite
 
 El módulo `almacen.py` reemplaza el CSV por SQLite. Gracias al diseño en capas del capítulo 5, `reglas.py` no cambió en absoluto y `cli.py` solo cambió para recibir la conexión. Esta es la función que registra una venta, el corazón de la historia HU-01 (abreviada: el repositorio tiene también la validación de cantidades):
 
@@ -270,5 +270,5 @@ Anular una venta (HU-05) ahora es posible: se marca `anulada = 1` y se devuelve 
 :::
 
 ::: {.callout-note title="Código QR"}
-![](img/qr-cap08.png){width=15%} Módulo `almacen.py` completo: <https://github.com/IgnacioZDev7/aprender-haciendo/blob/main/kiosko/v2/kiosko/almacen.py>
+![](img/qr-cap08.png){width=15%} Módulo `almacen.py` completo: <https://github.com/IgnacioZDev7/aprender-haciendo/blob/main/caserito/v2/caserito/almacen.py>
 :::

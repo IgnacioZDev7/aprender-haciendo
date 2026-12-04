@@ -28,7 +28,7 @@
     *Tipografías:* Libertinus Serif y JetBrains Mono (SIL Open Font License) y DejaVu Sans Mono (licencia libre de DejaVu). \
     *Uso de inteligencia artificial:* se utilizaron asistentes de IA como apoyo en la redacción, el código y el diseño, bajo la dirección y revisión del autor.
     #v(0.7em)
-    © 2026 $for(by-author)$$it.name.literal$$sep$, $endfor$. El texto se distribuye con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0). El código de Kiosko se distribuye con licencia MIT.
+    © 2026 $for(by-author)$$it.name.literal$$sep$, $endfor$. El texto se distribuye con licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0). El código de Caserito se distribuye con licencia MIT.
     #v(0.7em)
     Versión web y código: #link("https://ignaciozdev7.github.io/aprender-haciendo/")[ignaciozdev7.github.io/aprender-haciendo] \
     Generado con Quarto y Typst.

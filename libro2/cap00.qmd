@@ -1,17 +1,17 @@
 # Cómo usar este libro {#sec-cap0 .unnumbered}
 
 ::: {.callout-note .objetivos title="Al terminar este capítulo podrás"}
-- Describir el punto de partida del libro: Kiosko v1.
+- Describir el punto de partida del libro: Caserito v1.
 - Explicar qué le falta a un programa para convertirse en un producto.
 - Preparar tu computadora para las prácticas.
 :::
 
-## El punto de partida: Kiosko v1
+## El punto de partida: Caserito v1
 
-Al final del Libro 1 construiste Kiosko v1: un programa de consola que registra las ventas de la tienda de Don Julio y las guarda en un archivo. Este es su núcleo, simplificado:
+Al final del Libro 1 construiste Caserito v1: un programa de consola que registra las ventas de la tienda de Don Julio y las guarda en un archivo. Este es su núcleo, simplificado:
 
 ```{python}
-# Kiosko v1.0 (resultado del Libro 1), núcleo simplificado
+# Caserito v1.0 (resultado del Libro 1), núcleo simplificado
 import csv
 from datetime import datetime
 
@@ -42,10 +42,10 @@ Funciona. Don Julio puede usarlo. Pero imagina que su sobrino y dos amigos quier
 | Los datos viven en un archivo que se puede corromper. | Base de datos SQLite | 8 |
 | Para usarlo hay que copiar archivos a mano. | Integración continua y publicación | 9 |
 
-: Lo que le falta a Kiosko v1 y dónde lo resolvemos {tbl-colwidths="[36,40,24]"}
+: Lo que le falta a Caserito v1 y dónde lo resolvemos {tbl-colwidths="[36,40,24]"}
 
 
-Al final del libro, en el capítulo 10, Kiosko v2 tendrá todo eso. Y lo más importante: tú habrás practicado cada paso.
+Al final del libro, en el capítulo 10, Caserito v2 tendrá todo eso. Y lo más importante: tú habrás practicado cada paso.
 
 ## Cómo está organizado cada capítulo
 

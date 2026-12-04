@@ -156,12 +156,12 @@ Sin ejecutarlas, calcula el valor de estas expresiones. Después compruébalas e
 **Verifica la respuesta:** cuando la IA te dé las soluciones, no las aceptes sin más: ejecuta cada expresión en Python. Python es la autoridad final, no el asistente. Más de una vez vas a encontrar que la IA se equivocó, sobre todo con la precedencia y con los `float`.
 :::
 
-## Avance de Kiosko (v0.3)
+## Avance de Caserito (v0.3)
 
-Ahora Kiosko calcula. Agregamos un descuento fijo del 5 % y el vuelto. Guardamos el porcentaje en una variable en mayúsculas, que por convención indica un valor que no cambia durante el programa (una **constante**):
+Ahora Caserito calcula. Agregamos un descuento fijo del 5 % y el vuelto. Guardamos el porcentaje en una variable en mayúsculas, que por convención indica un valor que no cambia durante el programa (una **constante**):
 
 ```python
-# Kiosko v0.3: calcular el total y el vuelto
+# Caserito v0.3: calcular el total y el vuelto
 DESCUENTO = 0.05   # 5 %
 
 nombre = input("Producto: ")

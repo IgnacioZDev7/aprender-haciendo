@@ -1,6 +1,6 @@
 import pytest
 
-from kiosko import reglas
+from caserito import reglas
 
 
 @pytest.mark.parametrize(

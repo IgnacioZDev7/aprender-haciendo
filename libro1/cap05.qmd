@@ -7,7 +7,7 @@
 :::
 
 ::: {.callout-note .problema title="Problema de inicio"}
-Kiosko v0.4 registra una venta y termina. Pero un cliente real compra pan, leche y queso en la misma visita, y Don Julio atiende a decenas de clientes por día. ¿Vas a copiar y pegar el mismo código cien veces? ¿Y si mañana llegan ciento uno?
+Caserito v0.4 registra una venta y termina. Pero un cliente real compra pan, leche y queso en la misma visita, y Don Julio atiende a decenas de clientes por día. ¿Vas a copiar y pegar el mismo código cien veces? ¿Y si mañana llegan ciento uno?
 :::
 
 ## La idea de repetir
@@ -187,7 +187,7 @@ Hasta pronto
 
 ## Validar datos con un bucle
 
-En el capítulo 4, si el precio era negativo, Kiosko mostraba un error y terminaba. Con un bucle puedes volver a preguntar **hasta que el dato sea válido**:
+En el capítulo 4, si el precio era negativo, Caserito mostraba un error y terminaba. Con un bucle puedes volver a preguntar **hasta que el dato sea válido**:
 
 ```python
 cantidad = int(input("Cantidad: "))
@@ -251,17 +251,17 @@ Programa el juego «adivina el número»: la computadora elige un número del 1 
 **Verifica la respuesta:** cuando creas haber encontrado el error, compruébalo con una prueba de escritorio antes de cambiar el código. Las guías de la UNESCO sobre IA en educación recomiendan justamente usar estas herramientas para apoyar el razonamiento propio y no para reemplazarlo (Miao y Holmes, 2023).
 :::
 
-## Avance de Kiosko (v0.5)
+## Avance de Caserito (v0.5)
 
-Kiosko ya atiende a un cliente que compra varios productos y repite el menú hasta que Don Julio elige salir. Además, cuenta cuántas ventas se hicieron en el día:
+Caserito ya atiende a un cliente que compra varios productos y repite el menú hasta que Don Julio elige salir. Además, cuenta cuántas ventas se hicieron en el día:
 
 ```python
-# Kiosko v0.5: varias ventas hasta elegir «Salir»
+# Caserito v0.5: varias ventas hasta elegir «Salir»
 ventas_del_dia = 0
 total_del_dia = 0
 
 while True:
-    print("=== Kiosko ===")
+    print("=== Caserito ===")
     print("1. Registrar venta")
     print("2. Salir")
     opcion = input("Elige una opción: ")
@@ -295,7 +295,7 @@ print(f"Ventas del día: {ventas_del_dia}. Total: {total_del_dia:.2f}")
 ```
 
 ```{.text .salida}
-=== Kiosko ===
+=== Caserito ===
 1. Registrar venta
 2. Salir
 Elige una opción: 1
@@ -308,7 +308,7 @@ Cantidad: 3
 Producto (vacío para cerrar la venta):
 Subtotal: 140.00  Descuento: 5 %
 Total a pagar: 133.00
-=== Kiosko ===
+=== Caserito ===
 1. Registrar venta
 2. Salir
 Elige una opción: 2

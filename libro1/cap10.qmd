@@ -1,4 +1,4 @@
-# Proyecto final: Kiosko v1.0 {#sec-cap10}
+# Proyecto final: Caserito v1.0 {#sec-cap10}
 
 ::: {.callout-note .objetivos title="Al terminar este capítulo podrás"}
 - Integrar en un solo programa todo lo aprendido en el libro.
@@ -12,7 +12,7 @@ Don Julio ya no quiere un programa «de práctica». Quiere usarlo todos los dí
 
 ## Del problema al plan
 
-Antes de escribir una línea, vuelve al capítulo 1: entradas, proceso y salidas. Esta es la especificación de Kiosko v1.0, escrita como la dictaría Don Julio y traducida a funciones:
+Antes de escribir una línea, vuelve al capítulo 1: entradas, proceso y salidas. Esta es la especificación de Caserito v1.0, escrita como la dictaría Don Julio y traducida a funciones:
 
 | Don Julio necesita… | El programa lo resuelve con… | Capítulo |
 |---|---|---|
@@ -23,20 +23,20 @@ Antes de escribir una línea, vuelve al capítulo 1: entradas, proceso y salidas
 | No perder ventas | `guardar_venta()` en un CSV con modo `"a"` | 8 |
 | Saber cuánto vendió y qué se vende más | `ventas_por_producto()` y `producto_mas_vendido()` | 7 |
 
-: Requisitos de Kiosko v1.0 y dónde aprendiste cada pieza {tbl-colwidths="[36,40,24]"}
+: Requisitos de Caserito v1.0 y dónde aprendiste cada pieza {tbl-colwidths="[36,40,24]"}
 
 Nada de esta tabla es nuevo. El trabajo del proyecto final no es aprender otra instrucción, sino **combinar** las que ya conoces de forma ordenada.
 
 ## La estructura del programa
 
-El archivo `kiosko.py` se organiza en cuatro secciones, de lo más «puro» a lo más conversador:
+El archivo `caserito.py` se organiza en cuatro secciones, de lo más «puro» a lo más conversador:
 
 1. **Constantes**: el nombre del archivo de ventas y el catálogo.
 2. **Cálculos**: funciones que reciben datos y devuelven resultados, sin `input()` ni `print()`. Son las que se prueban con `assert`.
 3. **Archivo**: guardar y leer ventas.
 4. **Conversación**: menú, pedidos de datos y reportes en pantalla. Al final, `main()`.
 
-Esta separación tiene un nombre que vas a escuchar mucho en el Libro 2: **separar la lógica de la interfaz**. Si mañana Kiosko tiene una pantalla con botones en lugar de la consola, solo cambia la cuarta sección.
+Esta separación tiene un nombre que vas a escuchar mucho en el Libro 2: **separar la lógica de la interfaz**. Si mañana Caserito tiene una pantalla con botones en lugar de la consola, solo cambia la cuarta sección.
 
 ### La pieza nueva: el reporte
 
@@ -79,14 +79,14 @@ if __name__ == "__main__":
     main()
 ```
 
-Significa: «ejecuta `main()` solo si este archivo se ejecutó directamente». Cuando otro archivo hace `import kiosko`, por ejemplo el de pruebas, Python carga las funciones **sin** arrancar el menú. Sin esta línea, las pruebas se quedarían esperando que alguien elija una opción.
+Significa: «ejecuta `main()` solo si este archivo se ejecutó directamente». Cuando otro archivo hace `import caserito`, por ejemplo el de pruebas, Python carga las funciones **sin** arrancar el menú. Sin esta línea, las pruebas se quedarían esperando que alguien elija una opción.
 
-## Kiosko v1.0 en funcionamiento
+## Caserito v1.0 en funcionamiento
 
 Esta es una sesión real con el programa. Observa cómo se comporta ante un producto inexistente y una cantidad escrita con letras:
 
 ```{.text .salida}
-=== Kiosko v1.0 ===
+=== Caserito v1.0 ===
 1. Registrar venta
 2. Ver catálogo
 3. Reporte de ventas
@@ -103,7 +103,7 @@ Cantidad: 10
 Producto (vacío para cerrar):
 Subtotal: 140.00  Descuento: 5 %
 Total a pagar: 133.00
-=== Kiosko v1.0 ===
+=== Caserito v1.0 ===
 1. Registrar venta
 2. Ver catálogo
 3. Reporte de ventas
@@ -115,7 +115,7 @@ Total vendido: 133.00
   pan        10 u.
   queso       3 u.
 Producto más vendido: pan
-=== Kiosko v1.0 ===
+=== Caserito v1.0 ===
 1. Registrar venta
 2. Ver catálogo
 3. Reporte de ventas
@@ -128,16 +128,16 @@ El código completo, unas 150 líneas comentadas, está en el Anexo B y en el re
 
 ## Pruebas del proyecto
 
-Las pruebas viven en un archivo aparte, `test_kiosko.py`, que importa el programa y comprueba las funciones de cálculo:
+Las pruebas viven en un archivo aparte, `test_caserito.py`, que importa el programa y comprueba las funciones de cálculo:
 
 ```python
-import kiosko
+import caserito
 
 def test_descuento_fronteras():
-    assert kiosko.calcular_descuento(100) == 0
-    assert kiosko.calcular_descuento(100.01) == 5
-    assert kiosko.calcular_descuento(200) == 5
-    assert kiosko.calcular_descuento(200.01) == 10
+    assert caserito.calcular_descuento(100) == 0
+    assert caserito.calcular_descuento(100.01) == 5
+    assert caserito.calcular_descuento(200) == 5
+    assert caserito.calcular_descuento(200.01) == 10
 
 def test_reporte():
     filas = [
@@ -145,10 +145,10 @@ def test_reporte():
         ["2026-11-16 09:05", "queso", "3", "128.25"],
         ["2026-11-16 10:00", "pan", "4", "2.0"],
     ]
-    unidades = kiosko.ventas_por_producto(filas)
+    unidades = caserito.ventas_por_producto(filas)
     assert unidades == {"pan": 14, "queso": 3}
-    assert kiosko.producto_mas_vendido(unidades) == "pan"
-    assert kiosko.total_vendido(filas) == 135.25
+    assert caserito.producto_mas_vendido(unidades) == "pan"
+    assert caserito.total_vendido(filas) == 135.25
 ```
 
 Cada función de prueba empieza con `test_` y agrupa casos relacionados. Las pruebas usan filas escritas a mano, no el archivo real de ventas: así no dependen de lo que Don Julio vendió hoy y dan siempre el mismo resultado. En el Libro 2 vas a ejecutar estas mismas pruebas con pytest, que las encuentra solas por su nombre.
@@ -186,7 +186,7 @@ Agrega un producto al catálogo y una opción de menú «5. Ventas de hoy» que 
 :::
 
 ::: {.callout-note .reto-intermedio title="Reto 10.2 · Intermedio · autocorregible"}
-Escribe la función `ingreso_por_producto(filas)`, que devuelva un diccionario `{producto: importe total}`, y agrégala al reporte. Escribe primero su prueba en `test_kiosko.py`, con las mismas tres filas del ejemplo; el resultado esperado para el pan es `7.0`.
+Escribe la función `ingreso_por_producto(filas)`, que devuelva un diccionario `{producto: importe total}`, y agrégala al reporte. Escribe primero su prueba en `test_caserito.py`, con las mismas tres filas del ejemplo; el resultado esperado para el pan es `7.0`.
 :::
 
 ::: {.callout-note .reto-desafio title="Reto 10.3 · Desafío"}
@@ -205,7 +205,7 @@ Haz que el catálogo se cargue desde `catalogo.csv` (como en el reto 8.3) y agre
 
 Llegaste al final del Libro 1. Empezaste escribiendo un algoritmo en pseudocódigo para calcular un vuelto y terminaste con un programa que una tienda podría usar. Por el camino aprendiste lo que diferencia a quien avanza de quien se estanca: descomponer problemas, probar las fronteras, leer los errores y depurar con método.
 
-Kiosko v1.0 funciona, pero todavía es un programa de una persona. ¿Qué pasa cuando tres compañeros quieren mejorarlo a la vez? ¿Cómo se vuelve atrás si un cambio lo rompe? ¿Cómo se decide qué construir primero? Esas preguntas son el punto de partida del Libro 2, *Del programa al producto*, que empieza exactamente con este código.
+Caserito v1.0 funciona, pero todavía es un programa de una persona. ¿Qué pasa cuando tres compañeros quieren mejorarlo a la vez? ¿Cómo se vuelve atrás si un cambio lo rompe? ¿Cómo se decide qué construir primero? Esas preguntas son el punto de partida del Libro 2, *Del programa al producto*, que empieza exactamente con este código.
 
 ::: {.callout-note .resumen title="Resumen"}
 - Un proyecto se planifica antes de programar: requisitos, piezas y orden de construcción.
@@ -216,5 +216,5 @@ Kiosko v1.0 funciona, pero todavía es un programa de una persona. ¿Qué pasa c
 :::
 
 ::: {.callout-note title="Código QR"}
-![](img/qr-cap10.png){width=15%} Código de Kiosko v1.0 en el repositorio: <https://github.com/IgnacioZDev7/aprender-haciendo/tree/main/kiosko/v1>
+![](img/qr-cap10.png){width=15%} Código de Caserito v1.0 en el repositorio: <https://github.com/IgnacioZDev7/aprender-haciendo/tree/main/caserito/v1>
 :::

@@ -10,7 +10,7 @@ Al terminar los diez capítulos, quien los haya trabajado puede:
 - Escribir programas en Python con variables, decisiones, bucles, funciones, listas y diccionarios.
 - Guardar y leer datos en archivos CSV y manejar los errores con `try`/`except`.
 - Leer un mensaje de error, encontrar su causa y corregirla con método.
-- Construir un programa completo y probado: Kiosko v1.0.
+- Construir un programa completo y probado: Caserito v1.0.
 
 ## Recomendaciones para estudiantes
 
@@ -21,10 +21,10 @@ Al terminar los diez capítulos, quien los haya trabajado puede:
 
 ## Recomendaciones para docentes y ayudantes
 
-1. **Usen Kiosko como hilo de la materia.** Cada capítulo deja un avance del proyecto que puede servir como práctica evaluada.
+1. **Usen Caserito como hilo de la materia.** Cada capítulo deja un avance del proyecto que puede servir como práctica evaluada.
 2. **Aprovechen los recuadros de errores en clase.** Mostrar un error real y pedir al grupo que encuentre la causa funciona mejor que explicar la regla.
 3. **Evalúen el proceso, no solo el programa final.** Las pruebas de escritorio y las hojas de progreso muestran cómo razona cada estudiante.
 
 ## El siguiente paso
 
-Kiosko v1.0 funciona, pero la escribió una sola persona. El Libro 2, *Del programa al producto*, parte de este mismo código para enseñar a construirlo en equipo: con Git, requisitos, métodos ágiles, pruebas automáticas, base de datos e integración continua.
+Caserito v1.0 funciona, pero la escribió una sola persona. El Libro 2, *Del programa al producto*, parte de este mismo código para enseñar a construirlo en equipo: con Git, requisitos, métodos ágiles, pruebas automáticas, base de datos e integración continua.

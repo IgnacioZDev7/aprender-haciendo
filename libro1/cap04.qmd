@@ -104,7 +104,7 @@ En el capítulo 1 dijimos que no basta con probar el caso feliz. Ahora lo hacemo
 : Casos de prueba para la regla de descuentos {tbl-colwidths="[20,22,22,36]"}
 
 
-La última fila es la más valiosa: encontró un problema real. Un total negativo no tiene sentido, y el programa lo acepta sin quejarse. Detectar estos casos es exactamente para lo que sirven las pruebas. En el avance de Kiosko vas a ver cómo validarlo.
+La última fila es la más valiosa: encontró un problema real. Un total negativo no tiene sentido, y el programa lo acepta sin quejarse. Detectar estos casos es exactamente para lo que sirven las pruebas. En el avance de Caserito vas a ver cómo validarlo.
 
 ::: {.callout-warning .error title="Errores que vi como ayudante"}
 **1. Usar `=` en lugar de `==` dentro de un `if`.**
@@ -160,13 +160,13 @@ Pide tres longitudes e indica si pueden formar un triángulo y, si pueden, si es
 **Verifica la respuesta:** ejecuta tu programa con cada caso y anota el resultado en tu tabla. Si un caso falla, corrígelo tú. Un estudio con estudiantes principiantes encontró que quienes usaron un generador de código durante la práctica no rindieron peor al programar después sin él, y que los que más aprovecharon fueron los que ya tenían una base previa (Kazemitabaar et al., 2023). La base, entonces, sigue siendo tuya.
 :::
 
-## Avance de Kiosko (v0.4)
+## Avance de Caserito (v0.4)
 
-Kiosko ya tiene un menú, aplica la regla de descuentos y no acepta pagos insuficientes ni datos inválidos:
+Caserito ya tiene un menú, aplica la regla de descuentos y no acepta pagos insuficientes ni datos inválidos:
 
 ```python
-# Kiosko v0.4: menú y reglas de descuento
-print("=== Kiosko ===")
+# Caserito v0.4: menú y reglas de descuento
+print("=== Caserito ===")
 print("1. Registrar venta")
 print("2. Salir")
 opcion = input("Elige una opción: ")
@@ -196,7 +196,7 @@ else:
 ```
 
 ```{.text .salida}
-=== Kiosko ===
+=== Caserito ===
 1. Registrar venta
 2. Salir
 Elige una opción: 1

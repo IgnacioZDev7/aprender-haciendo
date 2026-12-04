@@ -7,7 +7,7 @@
 :::
 
 ::: {.callout-note .problema title="Problema de inicio"}
-El equipo de Kiosko tiene seis historias priorizadas y dos semanas. El lunes, cada integrante elige «algo». El viernes hay cuatro historias empezadas y ninguna terminada. Nadie holgazaneó: todos trabajaron. ¿Qué falló?
+El equipo de Caserito tiene seis historias priorizadas y dos semanas. El lunes, cada integrante elige «algo». El viernes hay cuatro historias empezadas y ninguna terminada. Nadie holgazaneó: todos trabajaron. ¿Qué falló?
 :::
 
 ## El problema no es el esfuerzo
@@ -50,7 +50,7 @@ La guía habla de responsabilidades, no de cargos: en un equipo de tres personas
 
 : Artefactos de Scrum {tbl-colwidths="[28,46,26]"}
 
-La **Definición de Terminado** merece una pausa, porque es la respuesta directa al problema de inicio. Es una lista que el equipo acuerda **antes** de empezar y que toda historia debe cumplir para contar como hecha. Si no la cumple, no está terminada, aunque «solo falten detalles». La de Kiosko aparece al final del capítulo.
+La **Definición de Terminado** merece una pausa, porque es la respuesta directa al problema de inicio. Es una lista que el equipo acuerda **antes** de empezar y que toda historia debe cumplir para contar como hecha. Si no la cumple, no está terminada, aunque «solo falten detalles». La de Caserito aparece al final del capítulo.
 
 ## Kanban: ver el trabajo y limitarlo
 
@@ -63,7 +63,7 @@ Kanban viene de la manufactura y fue adaptado al software por David Anderson (20
 | HU-05 Anular venta | | | |
 | HU-06 Exportar mes | | | |
 
-: Tablero Kanban de Kiosko al inicio del primer sprint {tbl-colwidths="[28,26,24,22]"}
+: Tablero Kanban de Caserito al inicio del primer sprint {tbl-colwidths="[28,26,24,22]"}
 
 El número entre paréntesis es el **límite de trabajo en curso** (*WIP limit*, por *work in progress*). Si la columna «En curso» ya tiene tres tarjetas, nadie puede empezar otra: primero hay que terminar o ayudar a terminar una. Parece una restricción arbitraria, pero obliga a lo que el equipo del problema de inicio no hizo: **dejar de empezar y empezar a terminar**.
 
@@ -142,7 +142,7 @@ Ejecuten un sprint de una semana con las cuatro reuniones, aunque sean cortas. A
 **Verifica la respuesta:** la IA no conoce a tu equipo, ni tus horarios, ni qué tan bien domina cada uno Git o SQL. Usa su propuesta como punto de partida para la discusión; la decisión y el compromiso son del equipo.
 :::
 
-## Avance de Kiosko v2: el primer sprint
+## Avance de Caserito v2: el primer sprint
 
 El equipo planifica su primer sprint de dos semanas. Toma las historias de mucho valor y poco esfuerzo, como se decidió en el capítulo 3:
 

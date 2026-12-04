@@ -106,7 +106,7 @@ Escribe en pseudocódigo un algoritmo que lea el precio de un producto y la cant
 :::
 
 ::: {.callout-note .reto-intermedio title="Reto 1.2 · Intermedio"}
-Doña Rosa hace un descuento del 10 % si la compra supera 100. Dibuja el diagrama de flujo que lee el total de la compra y muestra el monto final a pagar. Incluye en tu prueba de escritorio un caso con total exactamente igual a 100. ¿Qué debería pasar?
+Don Julio hace un descuento del 10 % si la compra supera 100. Dibuja el diagrama de flujo que lee el total de la compra y muestra el monto final a pagar. Incluye en tu prueba de escritorio un caso con total exactamente igual a 100. ¿Qué debería pasar?
 :::
 
 ::: {.callout-note .reto-desafio title="Reto 1.3 · Desafío"}
@@ -121,9 +121,9 @@ El cajero solo tiene monedas de 5, 2 y 1. Escribe un algoritmo que, dado un vuel
 **Verifica la respuesta:** haz la prueba de escritorio con cada caso que te proponga. Si la IA dice que tu algoritmo falla con un caso, compruébalo a mano antes de creerle. Los asistentes de IA pueden equivocarse con total seguridad, y la investigación muestra que el beneficio para principiantes depende de que sigan razonando por sí mismos (Kazemitabaar et al., 2023).
 :::
 
-## Avance de MiTienda (v0.1)
+## Avance de Kiosko (v0.1)
 
-Antes de escribir una sola línea de Python, diseñamos lo que hará MiTienda al registrar una venta de un solo producto:
+Antes de escribir una sola línea de Python, diseñamos lo que hará Kiosko al registrar una venta de un solo producto:
 
 ```{.text .pseudo}
 Algoritmo VentaSimple

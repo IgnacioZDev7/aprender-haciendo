@@ -2,7 +2,7 @@
 
 ## Lo que este libro se propuso
 
-*Del programa al producto* partió de una brecha conocida: los estudiantes saben programar, pero rara vez practican lo que hace falta para construir software en equipo (Radermacher y Walia, 2013). El libro tomó un programa que ya funcionaba, MiTienda v1.0, y lo convirtió paso a paso en un producto: MiTienda v2.0.0.
+*Del programa al producto* partió de una brecha conocida: los estudiantes saben programar, pero rara vez practican lo que hace falta para construir software en equipo (Radermacher y Walia, 2013). El libro tomó un programa que ya funcionaba, Kiosko v1.0, y lo convirtió paso a paso en un producto: Kiosko v2.0.0.
 
 Cada capítulo agregó una práctica concreta, y cada práctica quedó en el código:
 

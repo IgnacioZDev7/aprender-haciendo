@@ -27,11 +27,11 @@ ruff format .     # reescribe el formato de todos los archivos
 ruff check .      # busca problemas y los informa
 ```
 
-`ruff format` no pregunta: deja el código con un formato uniforme (sangrías, espacios, comillas, largo de línea). `ruff check` es un **linter**: lee el código sin ejecutarlo y señala errores probables y malas prácticas. Esto es lo que encontró al revisar MiTienda v1.0 del Libro 1 con un conjunto de reglas ampliado:
+`ruff format` no pregunta: deja el código con un formato uniforme (sangrías, espacios, comillas, largo de línea). `ruff check` es un **linter**: lee el código sin ejecutarlo y señala errores probables y malas prácticas. Esto es lo que encontró al revisar Kiosko v1.0 del Libro 1 con un conjunto de reglas ampliado:
 
 ```{.text .salida}
 PLR2004 Magic value used in comparison, consider replacing `200` with a constant variable
-  --> mitienda.py:17:19
+  --> kiosko.py:17:19
    |
 15 | def calcular_descuento(subtotal):
 16 |     """Porcentaje de descuento según el subtotal de la compra."""
@@ -109,7 +109,7 @@ La palabra clave es *sin cambiar lo que hace*. ¿Cómo sabes que no cambiaste na
 
 Cada vuelta dura minutos. Si algo se rompe, sabes exactamente qué paso lo rompió, y `git restore` te devuelve al último estado bueno.
 
-### Un ejemplo: el menú de MiTienda
+### Un ejemplo: el menú de Kiosko
 
 El menú de la versión 1 era una cadena de `if`/`elif` que crecía con cada opción:
 
@@ -182,7 +182,7 @@ Cada integrante elige la función más larga que escribió en el proyecto y la r
 **Verifica la respuesta:** ejecuta las pruebas antes y después del cambio sugerido. Las IA a veces «mejoran» el código cambiando su comportamiento en casos límite (un `>` que se vuelve `>=`, por ejemplo). Si no hay pruebas que cubran ese caso, no te vas a enterar. En los estudios sobre revisión de código, encontrar defectos resultó ser solo una parte de lo que se obtiene: también se transfiere conocimiento y se comparten las decisiones del equipo (Bacchelli y Bird, 2013). Una sugerencia que no entiendes no aporta ninguna de las dos cosas.
 :::
 
-## Avance de MiTienda v2: limpieza antes de crecer
+## Avance de Kiosko v2: limpieza antes de crecer
 
 Antes de agregar las historias del segundo sprint, el equipo dedica un pull request solo a limpiar. Así se ve su registro de commits, con un commit por paso (los identificadores cambian en cada repositorio):
 
@@ -205,5 +205,5 @@ Al final de cada commit, las pruebas pasaban. La revisión de Carla fue rápida,
 :::
 
 ::: {.callout-note title="Código QR"}
-![](img/qr-cap06.png){width=15%} Configuración de Ruff de MiTienda v2 (`pyproject.toml`): <https://github.com/IgnacioZDev7/aprender-haciendo/blob/main/mitienda/v2/pyproject.toml>
+![](img/qr-cap06.png){width=15%} Configuración de Ruff de Kiosko v2 (`pyproject.toml`): <https://github.com/IgnacioZDev7/aprender-haciendo/blob/main/kiosko/v2/pyproject.toml>
 :::

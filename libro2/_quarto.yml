@@ -56,7 +56,7 @@ contraportada:
     - "Diseño en capas, código limpio y pruebas automáticas con pytest."
     - "SQLite, integración continua y versiones publicadas."
     - "Ocho plantillas listas para tus proyectos de otras materias."
-codigo-fondo: "../mitienda/v2/mitienda/almacen.py"
+codigo-fondo: "../kiosko/v2/kiosko/almacen.py"
 
 format:
   html:

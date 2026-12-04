@@ -1,6 +1,6 @@
 import pytest
 
-from mitienda import almacen
+from kiosko import almacen
 
 
 @pytest.fixture

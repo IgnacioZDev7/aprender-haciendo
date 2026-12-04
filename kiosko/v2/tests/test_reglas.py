@@ -1,6 +1,6 @@
 import pytest
 
-from mitienda import reglas
+from kiosko import reglas
 
 
 @pytest.mark.parametrize(

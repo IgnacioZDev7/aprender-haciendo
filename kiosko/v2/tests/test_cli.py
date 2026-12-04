@@ -1,4 +1,4 @@
-from mitienda import cli
+from kiosko import cli
 
 
 def simular_teclado(monkeypatch, respuestas):

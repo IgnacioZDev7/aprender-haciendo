@@ -1,6 +1,6 @@
 # Aprender Haciendo
 
-[![Pruebas de MiTienda](https://github.com/IgnacioZDev7/aprender-haciendo/actions/workflows/pruebas.yml/badge.svg)](https://github.com/IgnacioZDev7/aprender-haciendo/actions/workflows/pruebas.yml)
+[![Pruebas de Kiosko](https://github.com/IgnacioZDev7/aprender-haciendo/actions/workflows/pruebas.yml/badge.svg)](https://github.com/IgnacioZDev7/aprender-haciendo/actions/workflows/pruebas.yml)
 [![Publicar los libros](https://github.com/IgnacioZDev7/aprender-haciendo/actions/workflows/publicar-libros.yml/badge.svg)](https://github.com/IgnacioZDev7/aprender-haciendo/actions/workflows/publicar-libros.yml)
 
 Serie de dos manuales prácticos de programación para estudiantes universitarios, escrita por Ignacio Zarate a partir de su experiencia como ayudante de cátedra.
@@ -12,7 +12,7 @@ Serie de dos manuales prácticos de programación para estudiantes universitario
 
 Cada versión web tiene un botón para descargar el PDF (A5).
 
-Los dos libros comparten un proyecto: **MiTienda**, el sistema de ventas de la tienda de Doña Rosa. En el Libro 1 crece de pseudocódigo a un programa de consola (v1.0); en el Libro 2 se convierte en un producto en equipo (v2.0).
+Los dos libros comparten un proyecto: **Kiosko**, el sistema de ventas de la tienda de Don Julio. En el Libro 1 crece de pseudocódigo a un programa de consola (v1.0); en el Libro 2 se convierte en un producto en equipo (v2.0).
 
 ## Contenido del repositorio
 
@@ -20,8 +20,8 @@ Los dos libros comparten un proyecto: **MiTienda**, el sistema de ventas de la t
 libro1/          fuentes Quarto del Libro 1 (.qmd)
 libro2/          fuentes Quarto del Libro 2 (.qmd)
 comun/           estilo del PDF compartido por los dos libros
-mitienda/v1/     MiTienda v1.0 (Libro 1) y sus pruebas
-mitienda/v2/     MiTienda v2.0 (Libro 2): paquete, pruebas, pyproject.toml
+kiosko/v1/     Kiosko v1.0 (Libro 1) y sus pruebas
+kiosko/v2/     Kiosko v2.0 (Libro 2): paquete, pruebas, pyproject.toml
 portada/         página de inicio del sitio web
 .github/         integración continua: pruebas y publicación de los libros
 ```
@@ -35,19 +35,19 @@ quarto preview libro1        # vista previa web que se actualiza al guardar
 quarto render libro1         # web + PDF en libro1/_book/
 ```
 
-## Ejecutar MiTienda
+## Ejecutar Kiosko
 
 ```bash
-cd mitienda/v1 && python mitienda.py            # versión del Libro 1
-cd mitienda/v2 && pip install -e ".[dev]"       # versión del Libro 2
-mitienda                                        # o: python -m mitienda
+cd kiosko/v1 && python kiosko.py            # versión del Libro 1
+cd kiosko/v2 && pip install -e ".[dev]"       # versión del Libro 2
+kiosko                                        # o: python -m kiosko
 pytest                                          # 19 pruebas
 ```
 
 ## Licencias
 
 - Texto de los libros: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
-- Código de MiTienda: [MIT](mitienda/LICENSE).
+- Código de Kiosko: [MIT](kiosko/LICENSE).
 
 ## Uso de inteligencia artificial
 

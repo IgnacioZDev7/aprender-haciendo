@@ -1,11 +1,11 @@
-# MiTienda v1.0
+# Kiosko v1.0
 
-Programa de consola para registrar las ventas de la tienda de Doña Rosa. Es el proyecto final del Libro 1, *Programar desde cero* (capítulo 10).
+Programa de consola para registrar las ventas de la tienda de Don Julio. Es el proyecto final del Libro 1, *Programar desde cero* (capítulo 10).
 
 ## Cómo ejecutarlo
 
 ```
-python mitienda.py
+python kiosko.py
 ```
 
 Las ventas se guardan en `ventas.csv`, en la carpeta desde donde se ejecuta el programa.
@@ -13,7 +13,7 @@ Las ventas se guardan en `ventas.csv`, en la carpeta desde donde se ejecuta el p
 ## Pruebas
 
 ```
-python test_mitienda.py
+python test_kiosko.py
 ```
 
 También funcionan con `pytest`, que se presenta en el Libro 2.

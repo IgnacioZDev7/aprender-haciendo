@@ -7,7 +7,7 @@
 :::
 
 ::: {.callout-note .problema title="Problema de inicio"}
-Doña Rosa vende 40 productos. Cada vez que registra una venta, MiTienda le pide el precio del pan, aunque el pan cuesta lo mismo desde hace meses. ¿Vas a crear 40 variables, `precio_pan`, `precio_leche`, `precio_queso`…? ¿Y cómo recorres 40 variables con un `for`?
+Don Julio vende 40 productos. Cada vez que registra una venta, Kiosko le pide el precio del pan, aunque el pan cuesta lo mismo desde hace meses. ¿Vas a crear 40 variables, `precio_pan`, `precio_leche`, `precio_queso`…? ¿Y cómo recorres 40 variables con un `for`?
 :::
 
 ## Listas: varios valores con un solo nombre
@@ -184,7 +184,7 @@ Escribe la función `contar_palabras(texto)` que devuelva un diccionario con cu�
 :::
 
 ::: {.callout-note .reto-desafio title="Reto 7.3 · Desafío"}
-Doña Rosa tiene el stock de cada producto en un diccionario: `stock = {"pan": 120, "leche": 15, "queso": 4}`. Escribe un programa que registre ventas descontando del stock, no permita vender más de lo que hay y, al final, muestre los productos con menos de 10 unidades para reponer.
+Don Julio tiene el stock de cada producto en un diccionario: `stock = {"pan": 120, "leche": 15, "queso": 4}`. Escribe un programa que registre ventas descontando del stock, no permita vender más de lo que hay y, al final, muestre los productos con menos de 10 unidades para reponer.
 :::
 
 ::: {.callout-important .ia title="IA con criterio"}
@@ -195,12 +195,12 @@ Doña Rosa tiene el stock de cada producto en un diccionario: `stock = {"pan": 1
 **Verifica la respuesta:** revisa que los precios tengan sentido para tu ciudad; los modelos de lenguaje pueden inventar precios con total seguridad. Los datos que te dé son material de práctica, no información confiable.
 :::
 
-## Avance de MiTienda (v0.7)
+## Avance de Kiosko (v0.7)
 
-MiTienda ahora tiene un catálogo. El cajero solo escribe el nombre del producto y la cantidad; el precio lo pone el programa. Además, cada venta se guarda en una lista para el reporte del día. Las funciones de la versión 0.6 que no cambian se omiten para ahorrar espacio:
+Kiosko ahora tiene un catálogo. El cajero solo escribe el nombre del producto y la cantidad; el precio lo pone el programa. Además, cada venta se guarda en una lista para el reporte del día. Las funciones de la versión 0.6 que no cambian se omiten para ahorrar espacio:
 
 ```python
-# MiTienda v0.7: catálogo de productos con un diccionario
+# Kiosko v0.7: catálogo de productos con un diccionario
 catalogo = {"pan": 0.5, "leche": 6.0, "queso": 45.0, "arroz": 9.5}
 ventas_del_dia = []   # lista con el total de cada venta
 
@@ -255,7 +255,7 @@ Ventas registradas: [133.0]
 
 Observa el `.strip().lower()`: quita espacios sobrantes y pasa el texto a minúsculas, de modo que `Queso` y `queso` encuentran la misma clave. Es la solución al error 18 aplicada al proyecto.
 
-Queda un problema serio: cuando cierras el programa, la lista `ventas_del_dia` desaparece. Si se corta la luz, Doña Rosa pierde todas las ventas. En el capítulo 8 las vas a guardar en un archivo.
+Queda un problema serio: cuando cierras el programa, la lista `ventas_del_dia` desaparece. Si se corta la luz, Don Julio pierde todas las ventas. En el capítulo 8 las vas a guardar en un archivo.
 
 ::: {.callout-note .resumen title="Resumen"}
 - Una lista guarda valores en orden; los índices empiezan en 0 y `-1` es el último.

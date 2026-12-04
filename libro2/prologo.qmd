@@ -8,8 +8,8 @@ La investigación confirma que no es un problema aislado. Radermacher y Walia (2
 
 ## Lo que encontrarás aquí
 
-- **El mismo proyecto del Libro 1.** MiTienda, el programa de consola que construiste en *Programar desde cero*, es el punto de partida. No aprendes ingeniería de software con ejemplos sueltos, sino sobre un código que ya entiendes.
-- **Una práctica por capítulo** que deja a MiTienda un paso más cerca de ser un producto: repositorio, requisitos, tablero de tareas, pruebas, base de datos y publicación.
+- **El mismo proyecto del Libro 1.** Kiosko, el programa de consola que construiste en *Programar desde cero*, es el punto de partida. No aprendes ingeniería de software con ejemplos sueltos, sino sobre un código que ya entiendes.
+- **Una práctica por capítulo** que deja a Kiosko un paso más cerca de ser un producto: repositorio, requisitos, tablero de tareas, pruebas, base de datos y publicación.
 - **Errores que vi en proyectos de estudiantes**, con su causa y cómo evitarlos.
 - **Retos por niveles** y **plantillas** listas para usar en los proyectos de tus otras materias.
 - **IA con criterio**, ahora aplicada al desarrollo: cómo usar asistentes de IA para escribir, revisar y probar código sin perder el control de lo que entregas.

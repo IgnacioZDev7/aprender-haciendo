@@ -1,4 +1,4 @@
-# MiTienda v2
+# Kiosko v2
 
 Sistema de ventas para una tienda de barrio: catálogo con stock, ventas de varios productos con descuento automático, anulación de ventas, reporte del día y exportación mensual a CSV. Es el proyecto del Libro 2, *Del programa al producto*.
 
@@ -11,16 +11,16 @@ pip install .
 ## Uso
 
 ```
-mitienda          # o: python -m mitienda
+kiosko          # o: python -m kiosko
 ```
 
-Los datos se guardan en `mitienda.db` (SQLite) en la carpeta actual. La primera vez se carga un catálogo de ejemplo.
+Los datos se guardan en `kiosko.db` (SQLite) en la carpeta actual. La primera vez se carga un catálogo de ejemplo.
 
 ## Desarrollo
 
 ```
 pip install -e ".[dev]"
-pytest --cov=mitienda
+pytest --cov=kiosko
 ruff check .
 ruff format .
 ```
@@ -29,9 +29,9 @@ ruff format .
 
 | Módulo | Capa | Responsabilidad |
 |---|---|---|
-| `mitienda/reglas.py` | Reglas del negocio | Descuentos y stock mínimo (funciones puras) |
-| `mitienda/almacen.py` | Datos | SQLite: productos, ventas, reportes |
-| `mitienda/cli.py` | Presentación | Menú de consola |
+| `kiosko/reglas.py` | Reglas del negocio | Descuentos y stock mínimo (funciones puras) |
+| `kiosko/almacen.py` | Datos | SQLite: productos, ventas, reportes |
+| `kiosko/cli.py` | Presentación | Menú de consola |
 
 ## Estado de las historias
 

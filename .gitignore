@@ -11,7 +11,7 @@ dist/
 .coverage
 htmlcov/
 
-# Datos locales de MiTienda (cada uno tiene los suyos)
+# Datos locales de Kiosko (cada uno tiene los suyos)
 *.db
 ventas.csv
 ventas_*.csv

@@ -13,7 +13,7 @@ Los términos de este glosario aparecen en el libro con el sentido que se indica
 | Consulta parametrizada | Consulta SQL en la que los datos se pasan aparte, con `?`, en lugar de pegarlos en el texto; evita la inyección SQL (cap. 8). |
 | Criterio de aceptación | Condición verificable, con la forma «Dado… Cuando… Entonces…», que una historia debe cumplir para darse por aceptada (cap. 3). |
 | Definición de Terminado | Lista acordada por el equipo antes de empezar, que toda historia debe cumplir para contar como hecha (cap. 4). |
-| Diseño en capas | Organización del código en módulos con una responsabilidad cada uno; en MiTienda: reglas, almacén e interfaz (cap. 5). |
+| Diseño en capas | Organización del código en módulos con una responsabilidad cada uno; en Kiosko: reglas, almacén e interfaz (cap. 5). |
 | Etiqueta (*tag*) | Nombre fijo que Git asigna a un commit concreto, por ejemplo `v2.0.0` (cap. 9). |
 | Fixture | Función de pytest que prepara lo que una prueba necesita, como una base de datos de prueba (cap. 7). |
 | Flujo de trabajo (*workflow*) | Archivo YAML en `.github/workflows/` que indica a GitHub Actions cuándo ejecutarse y qué pasos seguir (cap. 9). |
